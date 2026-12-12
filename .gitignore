@@ -1,0 +1,42 @@
+node_modules
+dist
+.astro
+emdash-env.d.ts
+.emdash/migrations.json
+uploads
+data.db
+data.db-*
+.wrangler
+.claude/
+.codex/
+.taste-skill/
+
+# Local databases
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Logs and test output
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+playwright-report/
+test-results/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

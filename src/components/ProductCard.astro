@@ -1,0 +1,14 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { Image } from "emdash/ui";
+import type { CatalogProduct } from "../data/catalog";
+interface Props { product: CatalogProduct; }
+const { product } = Astro.props;
+---
+<article class="product-card card">
+  <a href={`/products/${product.slug}`} class="product-photo m-zoom" aria-label={`View ${product.title}`}>
+    {product.featured_image ? <Image image={product.featured_image} /> : <img src={product.image} alt={product.alt} width="800" height="600" loading="lazy" />}
+    <span class="product-no">{product.code}</span><span class="product-open"><ArrowUpRight size={20} /></span>
+  </a>
+  <div class="product-info"><p class="eyebrow">{product.application.split(" / ")[0]}</p><h3><a href={`/products/${product.slug}`}>{product.title}</a></h3><p>{product.summary}</p></div>
+</article>

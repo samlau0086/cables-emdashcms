@@ -1,0 +1,686 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Zhichengxin Wire & Cable",
+    "description": "专业音频线材及 OEM/ODM 制造商英文网站",
+    "author": "EmDash"
+  },
+  "settings": {
+    "title": "ZHICHENGXIN",
+    "tagline": "Audio cables, made to your specification."
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "labelSingular": "Post",
+      "urlPattern": "/posts/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "urlPattern": "/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "products",
+      "label": "Products",
+      "labelSingular": "Product",
+      "urlPattern": "/products/{slug}",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "category",
+          "label": "Category",
+          "type": "string"
+        },
+        {
+          "slug": "label",
+          "label": "Category label",
+          "type": "string"
+        },
+        {
+          "slug": "code",
+          "label": "Display code",
+          "type": "string"
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "application",
+          "label": "Applications",
+          "type": "string"
+        },
+        {
+          "slug": "image",
+          "label": "Reference image path",
+          "type": "string"
+        },
+        {
+          "slug": "alt",
+          "label": "Reference image alt",
+          "type": "string"
+        },
+        {
+          "slug": "gallery",
+          "label": "Reference image paths",
+          "type": "json"
+        },
+        {
+          "slug": "specifications",
+          "label": "Configuration options",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Parameter",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "value",
+                "label": "Value",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "featured_image",
+          "label": "Product image",
+          "type": "image"
+        },
+        {
+          "slug": "gallery_images",
+          "label": "Product gallery",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "specification_file",
+          "label": "PDF specification sheet",
+          "type": "file"
+        },
+        {
+          "slug": "content",
+          "label": "Additional product information",
+          "type": "portableText"
+        }
+      ]
+    },
+    {
+      "slug": "factory",
+      "label": "Factory documentation",
+      "labelSingular": "Factory document",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "content",
+          "label": "Factory information & certification documents",
+          "type": "portableText"
+        },
+        {
+          "slug": "gallery",
+          "label": "Workshop and warehouse photos",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "rfqs",
+      "label": "RFQ submissions",
+      "labelSingular": "RFQ submission",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Submission",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "name",
+          "label": "Contact name",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "email",
+          "label": "Work email",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "company",
+          "label": "Company",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "quantity",
+          "label": "Estimated quantity",
+          "type": "string"
+        },
+        {
+          "slug": "product",
+          "label": "Product",
+          "type": "string",
+          "searchable": true
+        },
+        {
+          "slug": "message",
+          "label": "Cable requirements",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "follow_up_status",
+          "label": "Follow-up status",
+          "type": "string",
+          "required": true,
+          "defaultValue": "new"
+        },
+        {
+          "slug": "submitted_at",
+          "label": "Submitted at",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "general",
+          "label": "General"
+        },
+        {
+          "slug": "updates",
+          "label": "Updates"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "starter",
+          "label": "Starter"
+        },
+        {
+          "slug": "example",
+          "label": "Example"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary Navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "type": "custom",
+          "label": "Products",
+          "url": "/products"
+        },
+        {
+          "type": "custom",
+          "label": "OEM / ODM",
+          "url": "/customization"
+        },
+        {
+          "type": "custom",
+          "label": "About us",
+          "url": "/about"
+        },
+        {
+          "type": "custom",
+          "label": "Contact",
+          "url": "/contact"
+        }
+      ]
+    }
+  ],
+  "widgetAreas": [
+    {
+      "name": "sidebar",
+      "label": "Sidebar",
+      "description": "Sidebar widget area",
+      "widgets": [
+        {
+          "type": "component",
+          "componentId": "core:search",
+          "title": "Search"
+        },
+        {
+          "type": "component",
+          "componentId": "core:categories",
+          "title": "Categories"
+        },
+        {
+          "type": "component",
+          "componentId": "core:recent-posts",
+          "title": "Recent Posts",
+          "props": {
+            "count": 5
+          }
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "This is the about page. Edit it in the admin panel or replace this template with your own design.",
+                  "_key": "k1"
+                }
+              ],
+              "_key": "k0"
+            }
+          ]
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "post-1",
+        "slug": "welcome",
+        "status": "published",
+        "data": {
+          "title": "Welcome",
+          "excerpt": "Your first post. Replace this with your own content.",
+          "content": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "This is a starter post. The templates in this project show the basic patterns for querying and rendering EmDash content. Replace them with your own design.",
+                  "_key": "k1"
+                }
+              ],
+              "_key": "k0"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What to do next",
+                  "_key": "k3"
+                }
+              ],
+              "_key": "k2"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Open the admin panel to add content, or edit the Astro pages in src/pages to change how content is displayed.",
+                  "_key": "k5"
+                }
+              ],
+              "_key": "k4"
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "general"
+          ],
+          "tag": [
+            "starter",
+            "example"
+          ]
+        }
+      }
+    ],
+    "products": [
+      {
+        "id": "product-1",
+        "slug": "microphone-cable",
+        "status": "published",
+        "data": {
+          "title": "Microphone cable",
+          "category": "microphone",
+          "label": "Microphone cables",
+          "code": "01",
+          "summary": "Balanced XLR assemblies for microphones, stage boxes and studio connections.",
+          "image": "/media/xlr.jpg",
+          "alt": "Three-pin male and female XLR cable connectors",
+          "gallery": [
+            "/media/xlr.jpg",
+            "/media/xlr-detail.jpg"
+          ],
+          "application": "Live sound / Recording / Installed audio",
+          "specifications": [
+            {
+              "name": "Connector configuration",
+              "value": "3-pin XLR male / female; custom termination available"
+            },
+            {
+              "name": "Conductor",
+              "value": "OFC; gauge selected to your specification"
+            },
+            {
+              "name": "Shielding",
+              "value": "Braided or spiral; coverage confirmed per order"
+            },
+            {
+              "name": "Jacket",
+              "value": "PVC or TPE; color and printing configurable"
+            },
+            {
+              "name": "Length",
+              "value": "Made to order"
+            },
+            {
+              "name": "Contact finish",
+              "value": "Gold-plated or nickel-plated options"
+            },
+            {
+              "name": "Custom assembly MOQ",
+              "value": "From 500 pcs; subject to configuration"
+            }
+          ]
+        }
+      },
+      {
+        "id": "product-2",
+        "slug": "balanced-audio-cable",
+        "status": "published",
+        "data": {
+          "title": "Balanced audio cable",
+          "category": "signal",
+          "label": "Audio signal cables",
+          "code": "02",
+          "summary": "TRS and XLR signal connections configured for studio racks and audio installations.",
+          "image": "/media/trs.jpg",
+          "alt": "Quarter-inch audio jack connectors",
+          "gallery": [
+            "/media/trs.jpg",
+            "/media/xlr-detail.jpg"
+          ],
+          "application": "Studio patching / System integration / Rack wiring",
+          "specifications": [
+            {
+              "name": "Connector options",
+              "value": "6.35 mm TRS / XLR; specify both ends"
+            },
+            {
+              "name": "Conductor",
+              "value": "OFC; AWG selected for your application"
+            },
+            {
+              "name": "Shielding",
+              "value": "Braided or spiral options"
+            },
+            {
+              "name": "Jacket",
+              "value": "PVC, TPE or nylon-braided options"
+            },
+            {
+              "name": "Length",
+              "value": "Custom cut lengths; confirm tolerances with your drawing"
+            },
+            {
+              "name": "Branding",
+              "value": "Custom jacket printing and packaging"
+            }
+          ]
+        }
+      },
+      {
+        "id": "product-3",
+        "slug": "speaker-cable",
+        "status": "published",
+        "data": {
+          "title": "Speaker cable",
+          "category": "speaker",
+          "label": "Speaker cables",
+          "code": "03",
+          "summary": "Bulk speaker wire and terminated assemblies for professional sound systems.",
+          "image": "/media/speaker.jpg",
+          "alt": "Close-up of copper strands in a speaker cable",
+          "gallery": [
+            "/media/speaker.jpg",
+            "/media/trs.jpg"
+          ],
+          "application": "PA systems / Commercial audio / Fixed installations",
+          "specifications": [
+            {
+              "name": "Supply format",
+              "value": "Bulk wire or terminated assembly"
+            },
+            {
+              "name": "Termination",
+              "value": "Speakon-style or 6.35 mm TS options; confirm compatibility"
+            },
+            {
+              "name": "Conductor",
+              "value": "OFC; gauge and core configuration made to order"
+            },
+            {
+              "name": "Length",
+              "value": "Custom lengths; 100 m / 300 m spool options"
+            },
+            {
+              "name": "Jacket",
+              "value": "Material, color and printing specified per order"
+            },
+            {
+              "name": "Electrical rating",
+              "value": "Confirmed against the approved application specification"
+            }
+          ]
+        }
+      },
+      {
+        "id": "product-4",
+        "slug": "custom-cable-harness",
+        "status": "published",
+        "data": {
+          "title": "Custom cable harness",
+          "category": "harness",
+          "label": "Custom cable harnesses",
+          "code": "04",
+          "summary": "Cable assemblies built around your pinout, routing, identification and packaging.",
+          "image": "/media/harness.jpg",
+          "alt": "Neatly laced and routed wire harness",
+          "gallery": [
+            "/media/harness.jpg",
+            "/media/xlr-detail.jpg"
+          ],
+          "application": "OEM equipment / System integration / Brand programs",
+          "specifications": [
+            {
+              "name": "Design input",
+              "value": "Customer drawing, pinout or approved reference sample"
+            },
+            {
+              "name": "Cable construction",
+              "value": "Conductor, shielding and jacket to specification"
+            },
+            {
+              "name": "Connector options",
+              "value": "XLR, TRS / TS, RCA, Speakon-style or DMX"
+            },
+            {
+              "name": "Identification",
+              "value": "Color coding, jacket printing and custom logo"
+            },
+            {
+              "name": "Packaging",
+              "value": "Retail blister packs or bulk export cartons"
+            },
+            {
+              "name": "Custom assembly MOQ",
+              "value": "From 500 pcs; subject to configuration"
+            },
+            {
+              "name": "Sampling / bulk production",
+              "value": "3-7 / 15-20 days; final schedule confirmed with quotation"
+            }
+          ]
+        }
+      }
+    ],
+    "factory": [
+      {
+        "id": "factory-info",
+        "slug": "our-factory",
+        "status": "published",
+        "data": {
+          "title": "Factory documentation",
+          "gallery": []
+        }
+      }
+    ]
+  }
+}

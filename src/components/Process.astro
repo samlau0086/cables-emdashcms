@@ -1,0 +1,13 @@
+---
+const steps = [
+  { title: "Define your cable", body: "Share your drawing, connector references, target length and application.", image: "/media/xlr-detail.jpg", alt: "XLR connector contact detail" },
+  { title: "Approve your sample", body: "Check the assembly, pinout, jacket printing and packaging before bulk production.", image: "/media/harness.jpg", alt: "Laced wiring assembly detail" },
+  { title: "Plan your delivery", body: "Confirm quantity, quality requirements and the shipment schedule with our team.", image: "/media/speaker.jpg", alt: "Copper conductor strands" },
+];
+---
+<section class="section process-section" data-moment="pinned-chapters" style="--h:2" aria-labelledby="process-heading">
+  <div class="wrap mo-pc__grid">
+    <div class="mo-pc__text"><p class="eyebrow">From specification to shipment</p><h2 id="process-heading">Your cable.<br />Our production.</h2><ol class="mo-pc__steps">{steps.map((step, i) => <li class="mo-pc__step"><h3><span class="step-number">0{i + 1}</span> {step.title}</h3><p>{step.body}</p><figure class="mo-pc__visual"><img src={step.image} alt={step.alt} width="1000" height="750" loading="lazy" /></figure></li>)}</ol></div>
+    <div class="mo-pc__visuals frame"></div>
+  </div>
+</section>

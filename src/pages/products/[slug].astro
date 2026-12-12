@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { getProduct, getCatalog } from "../../data/catalog";
+import { Image, PortableText } from "emdash/ui";
+import { ArrowUpRight, Download, Check } from "@lucide/astro";
+const { product, entry, cacheHint } = await getProduct(Astro.params.slug!);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+if (!product) return Astro.rewrite("/404");
+const { products } = await getCatalog();
+const file = product.specification_file;
+const storageKey = typeof file?.meta?.storageKey === "string" ? file.meta.storageKey : undefined;
+const pdf = storageKey ? Astro.locals.emdash?.getPublicMediaUrl?.(storageKey) : file?.provider === "external" ? file.src : file?.url;
+const pdfUrl = pdf ?? (product.hasConfigurationSheet ? `/specifications/${product.slug}.pdf` : undefined);
+const cmsImages = [product.featured_image, ...(product.gallery_images ?? []).map((row) => row.image)].filter((image) => !!image?.src);
+const gallery = cmsImages.length ? cmsImages.map((image) => ({ src: image!.src!, alt: image!.alt ?? product.title, cms: image })) : product.gallery.map((src) => ({ src, alt: product.alt, cms: undefined }));
+---
+<Base title={product.title} description={product.summary} content={entry ? { collection:"products", id:entry.data.id, slug:product.slug } : undefined}>
+  <section class="product-detail" data-enter><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/products">Products</a><span>/</span><span>{product.title}</span></div><div class="product-detail-grid"><div><div class="gallery-main">{gallery[0]?.cms ? <Image image={gallery[0].cms} data-gallery-main /> : <img src={gallery[0]?.src ?? product.image} alt={gallery[0]?.alt ?? product.alt} width="1000" height="850" data-gallery-main />}</div><div class="gallery-thumbs" aria-label="Product images">{gallery.map((image, i) => <button data-gallery-image={image.src} data-gallery-alt={image.alt} aria-label={`View image ${i+1} of ${product.title}`} aria-pressed={i===0}>{image.cms ? <Image image={image.cms} /> : <img src={image.src} alt={image.alt} width="160" height="120" />}</button>)}</div></div><div class="product-description"><p class="eyebrow">{product.label}</p><h1 {...entry?.edit.title}>{product.title}</h1><p class="lead">{product.summary}</p><p class="application"><strong>Applications</strong>{product.application}</p><ul class="product-highlights"><li><Check size={18} />Custom length, jacket and termination</li><li><Check size={18} />Private-label printing and packaging</li><li><Check size={18} />Sample approval before bulk production</li></ul><div class="btn-row"><button class="btn btn--primary" data-quote data-product={product.title}>Get a Quote <ArrowUpRight size={18} /></button>{pdfUrl && <a class="btn btn--secondary" href={pdfUrl} download><Download size={18} />Download PDF</a>}</div><p class="form-note">Images illustrate cable and connector types. Final construction and performance are confirmed with your approved specification.</p></div></div></div></section>
+  <section class="section surface"><div class="wrap spec-grid"><div><p class="eyebrow">Configuration guide</p><h2>Cable specifications.</h2><p>Available options for your quotation. Electrical values, tolerances and compliance documents are confirmed for the final configuration.</p></div><table class="spec-table"><caption class="sr-only">{product.title} configuration options</caption><tbody>{product.specifications.map((row) => <tr><th scope="row">{row.name}</th><td>{row.value}</td></tr>)}</tbody></table></div></section>
+  {product.content?.length ? <section class="section"><div class="wrap prose"><PortableText value={product.content} /></div></section> : null}
+  <section class="section"><div class="wrap"><div class="section-heading"><h2>Explore more cables.</h2><a class="text-link" href="/products">View all products <ArrowUpRight size={18} /></a></div><div class="product-grid">{products.filter((p) => p.slug !== product.slug).slice(0,3).map((p) => <ProductCard product={p} />)}</div></div></section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import { ArrowUpRight, Mail, MessageCircle } from "@lucide/astro";
+import { company } from "../data/company";
+const { id = "inquiry", product = "" } = Astro.props;
+---
+<form class="inquiry-form" data-inquiry data-rfq-endpoint="/_emdash/api/plugins/zhichengxin-rfq/submit" method="post">
+  <input type="hidden" name="product" value={product} />
+  <div class="field-trap" aria-hidden="true"><label for={`${id}-website`}>Website</label><input id={`${id}-website`} name="website" tabindex="-1" autocomplete="off" /></div>
+  <div class="form-grid">
+    <div class="field"><label for={`${id}-name`}>Your name <span>*</span></label><input id={`${id}-name`} name="name" autocomplete="name" required maxlength="100" /><small class="field-error" aria-live="polite"></small></div>
+    <div class="field"><label for={`${id}-email`}>Work email <span>*</span></label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="200" /><small class="field-error" aria-live="polite"></small></div>
+    <div class="field"><label for={`${id}-company`}>Company</label><input id={`${id}-company`} name="company" autocomplete="organization" maxlength="150" /></div>
+    <div class="field"><label for={`${id}-quantity`}>Estimated quantity</label><input id={`${id}-quantity`} name="quantity" inputmode="numeric" placeholder="e.g. 1,000 pcs" maxlength="60" /></div>
+    <div class="field full"><label for={`${id}-message`}>Cable requirements <span>*</span></label><textarea id={`${id}-message`} name="message" rows="4" required minlength="10" maxlength="5000" placeholder="Cable type, connectors, length, quantity and destination..." data-product-field>{product ? `I'd like a quotation for ${product}. ` : ""}</textarea><small class="field-error" aria-live="polite"></small></div>
+  </div>
+  <label class="consent"><input type="checkbox" name="consent" required /> <span>I agree to the <a href="/privacy">privacy notice</a> and to being contacted about this inquiry.</span></label>
+  <div class="form-actions"><button class="btn btn--primary" type="submit"><Mail size={17} /> Submit inquiry <ArrowUpRight size={17} /></button><button class="btn btn--secondary" type="button" data-inquiry-whatsapp><MessageCircle size={17} /> Continue via WhatsApp</button></div>
+  <p class="form-note">Your request is stored securely for our team to review and follow up.</p>
+  <p class="form-status" role="status"></p>
+  <noscript><p>Please email <a href={`mailto:${company.email}`}>{company.email}</a> with your requirements.</p></noscript>
+</form>

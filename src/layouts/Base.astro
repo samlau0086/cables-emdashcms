@@ -1,0 +1,70 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { ArrowUpRight, Menu, X, MessageCircle, Mail, MapPin } from "@lucide/astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import { company, navigation } from "../data/company";
+import "../styles/theme.css";
+interface Props {
+  title: string; pageTitle?: string | null; description?: string | null;
+  image?: string | null; canonical?: string | null;
+  content?: { collection: string; id: string; slug?: string | null };
+}
+const { title, pageTitle, description, image, canonical, content } = Astro.props;
+const [settingsResult, menuResult] = await Promise.all([getSiteSettingsWithCacheHint(), getMenuWithCacheHint("primary")]);
+if (Astro.cache?.enabled) { Astro.cache.set(settingsResult.cacheHint); Astro.cache.set(menuResult.cacheHint); }
+const settings = settingsResult.data;
+const siteName = settings?.title && settings.title !== "My Site" ? settings.title : company.brand;
+const fullTitle = `${title} | ${siteName}`;
+const pageDescription = description ?? "Professional audio cables and OEM / ODM cable assemblies from Foshan, China. Configure conductors, connectors, lengths and your own branding.";
+const cmsMenu = menuResult.data?.items;
+const menu = cmsMenu?.some((item) => item.url === "/products") ? cmsMenu : navigation;
+const pageCtx = createPublicPageContext({ Astro, kind: content ? "content" : "custom", pageType: "website", title: fullTitle, pageTitle: pageTitle ?? title, description: pageDescription, canonical, image, content, siteName });
+const currentPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" data-type="product" data-radius="sharp" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{fullTitle}</title><meta name="description" content={pageDescription} />
+    <meta name="page-type" content="product" /><meta name="site-kind" content="other" /><meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content={fullTitle} /><meta property="og:description" content={pageDescription} /><meta property="og:type" content="website" /><meta property="og:image" content={image ?? "/media/xlr.jpg"} /><meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <EmDashHead page={pageCtx} />
+  </head>
+  <body>
+    <!-- 产品网站；white-signal-red / Archivo；film 首页；用户指定多页面、轮播、真实联系方式和报价弹窗。 -->
+    <EmDashBodyStart page={pageCtx} />
+    <header class="site-header">
+      <div class="utility"><div class="wrap"><span>Audio cable manufacturing · Foshan, China</span><a href={`mailto:${company.email}`}><Mail size={13} />{company.email}</a></div></div>
+      <div class="wrap nav-bar">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="brand" href="/" aria-label="Zhichengxin home"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name">{company.brand}<small>WIRE & CABLE</small></span></a>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">{menu.map((item) => <a href={item.url} aria-current={(item.url === "/" ? currentPath === "/" : currentPath.startsWith(item.url)) ? "page" : undefined}>{item.label}</a>)}</nav>
+        <button class="btn btn--primary nav-quote" data-quote>Get a Quote <ArrowUpRight size={17} /></button>
+        <button class="icon-btn mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><Menu size={23} /></button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div><a class="brand footer-brand" href="/"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name">{company.brand}<small>WIRE & CABLE</small></span></a><p>Audio connections, made to your specification.</p><p class="footer-company">{company.name}</p></div>
+        <div><h2>Explore</h2>{navigation.slice(1).map((item) => <a href={item.url}>{item.label}</a>)}</div>
+        <div><h2>Product range</h2><a href="/products?category=microphone">Microphone cables</a><a href="/products?category=signal">Audio signal cables</a><a href="/products?category=speaker">Speaker cables</a><a href="/products?category=harness">Custom cable harnesses</a></div>
+        <div><h2>Talk to our team</h2><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {company.phone} <ArrowUpRight size={14} /></a><p><MapPin size={16} /> Foshan, Guangdong, China</p><a href="/contact" class="footer-address">View factory address <ArrowUpRight size={14} /></a></div>
+      </div>
+      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Zhichengxin Wire & Cable</span><div><a href="/privacy">Privacy notice</a><a href="/image-credits">Image credits</a></div></div>
+    </footer>
+    <div class="floating-contact"><button class="floating-quote" data-quote><Mail size={18} /><span>Get a Quote</span></button><a class="whatsapp" href={company.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><MessageCircle size={27} /></a></div>
+    <dialog id="quote-dialog" aria-labelledby="quote-heading"><div class="dialog-head"><p class="eyebrow">Factory direct / OEM & ODM</p><button class="icon-btn" data-close-quote aria-label="Close quote form"><X size={24} /></button></div><h2 id="quote-heading">Let's build your cable.</h2><p>Tell us what you need. Our team will confirm the configuration, pricing and delivery schedule.</p><InquiryForm id="quote" /></dialog>
+    <script src="../scripts/site.ts"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/moments/moments.js"></script>
+    <EmDashBodyEnd page={pageCtx} />
+  </body>
+</html>
