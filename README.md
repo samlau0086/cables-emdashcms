@@ -43,6 +43,12 @@ npm run deploy
 
 首次安装时，EmDash 会应用 `seed/seed.json`。该种子保留模板的 `posts` 和 `pages`，并定义 `products`、`factory` 与 `rfqs` 模型及四条初始产品内容。已有数据库不会因修改 seed 自动迁移；本地开发环境可运行 `node scripts/install-catalog.mjs` 增量添加缺失模型、字段和内容（包括 `rfqs` 集合）。脚本会跳过已存在项目，不覆盖现有内容。生产环境请通过 EmDash 管理后台或经审核的迁移流程更新 schema。
 
+## 可视化编辑
+
+首页、产品中心、产品详情、定制、工厂、联系和说明页面的主要文案与图片使用 EmDash 字段；全站公用文案与公司资料集中在“全站公共内容”集合。登录后台后访问页面，开启底部“编辑模式”，可选择已绑定的文字或图片进行编辑，并使用字段旁的批注入口。产品参数和图库等重复字段按整体绑定，可在后台编辑；导航菜单和询盘表单等未改造的控件仍通过对应的后台或代码维护。
+
+页面初始字段与内容维护在 `seed/site-pages.json`，执行 `node scripts/prepare-visual-content.mjs` 可将新增字段合并到种子。已有本地数据库需要在开发服务器运行时执行 `node scripts/install-catalog.mjs`，增量创建缺失的 `site_` 集合、字段和初始记录。正式环境需先通过管理后台或经审核的迁移流程建立相同模型及内容，再部署代码；部署代码本身不会迁移已有数据库。
+
 `seed/catalog.json` 是初始产品目录来源；`node scripts/prepare-catalog.mjs` 将其合并至 seed。产品 PDF 位于 `public/specifications/`，可用 `python scripts/generate-specifications.py` 重新生成。PDF 是询价配置说明，不代表已验证的电气规格书。
 
 ## Cloudflare 部署

@@ -14,7 +14,7 @@ const api = async (path, method = "GET", body) => {
   return result.data ?? result;
 };
 const existing = await api("/schema/collections");
-for (const model of seed.collections.filter((m) => ["products","factory","rfqs"].includes(m.slug))) {
+for (const model of seed.collections.filter((m) => ["products","factory","rfqs"].includes(m.slug) || m.slug.startsWith("site_"))) {
   if (!existing.items.some((c) => c.slug === model.slug)) {
     const {fields,...definition} = model;
     await api("/schema/collections","POST",definition);

@@ -18,3 +18,5 @@
 .hero-fact span{width:auto;height:auto;background:none;display:inline-flex;align-items:center;gap:8px}
 .hero-fact span::before{content:"";width:4px;height:4px;flex:none;background:var(--accent)}
 @media(max-width:359px){.nav-quote{font-size:0;padding:10px;gap:5px}.nav-quote::before{content:"Quote";font-size:16px}}
+[data-cms-copy]{white-space:pre-line}
+.intro-strip p{display:grid;grid-template-columns:23px 1fr;column-gap:16px;row-gap:0}.intro-strip p svg{grid-row:span 2}.intro-strip p small{grid-column:2}

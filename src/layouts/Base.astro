@@ -1,11 +1,14 @@
 ---
 import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { getSitePage } from "../data/site-pages";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { ArrowUpRight, Menu, X, MessageCircle, Mail, MapPin } from "@lucide/astro";
 import InquiryForm from "../components/InquiryForm.astro";
-import { company, navigation } from "../data/company";
+import { navigation } from "../data/company";
 import "../styles/theme.css";
+const companyCopy = await getSitePage("shared");
+if (Astro.cache?.enabled) Astro.cache.set(companyCopy.cacheHint);
 interface Props {
   title: string; pageTitle?: string | null; description?: string | null;
   image?: string | null; canonical?: string | null;
@@ -15,13 +18,14 @@ const { title, pageTitle, description, image, canonical, content } = Astro.props
 const [settingsResult, menuResult] = await Promise.all([getSiteSettingsWithCacheHint(), getMenuWithCacheHint("primary")]);
 if (Astro.cache?.enabled) { Astro.cache.set(settingsResult.cacheHint); Astro.cache.set(menuResult.cacheHint); }
 const settings = settingsResult.data;
-const siteName = settings?.title && settings.title !== "My Site" ? settings.title : company.brand;
+const siteName = settings?.title && settings.title !== "My Site" ? settings.title : companyCopy.text("company_brand");
 const fullTitle = `${title} | ${siteName}`;
 const pageDescription = description ?? "Professional audio cables and OEM / ODM cable assemblies from Foshan, China. Configure conductors, connectors, lengths and your own branding.";
 const cmsMenu = menuResult.data?.items;
 const menu = cmsMenu?.some((item) => item.url === "/products") ? cmsMenu : navigation;
 const pageCtx = createPublicPageContext({ Astro, kind: content ? "content" : "custom", pageType: "website", title: fullTitle, pageTitle: pageTitle ?? title, description: pageDescription, canonical, image, content, siteName });
 const currentPath = Astro.url.pathname;
+const copy = companyCopy;
 ---
 <!doctype html>
 <html lang="en" data-type="product" data-radius="sharp" data-buttons="solid" data-motion>
@@ -41,27 +45,27 @@ const currentPath = Astro.url.pathname;
     <!-- 产品网站；white-signal-red / Archivo；film 首页；用户指定多页面、轮播、真实联系方式和报价弹窗。 -->
     <EmDashBodyStart page={pageCtx} />
     <header class="site-header">
-      <div class="utility"><div class="wrap"><span>Audio cable manufacturing · Foshan, China</span><a href={`mailto:${company.email}`}><Mail size={13} />{company.email}</a></div></div>
+      <div class="utility"><div class="wrap"><span data-cms-copy {...copy.edit("text_1")}>{copy.text("text_1")}</span><a href={`mailto:${companyCopy.text("company_email")}`}><Mail size={13} /><span data-cms-copy {...companyCopy.edit("company_email")}>{companyCopy.text("company_email")}</span></a></div></div>
       <div class="wrap nav-bar">
-        <a class="skip-link" href="#main">Skip to content</a>
-        <a class="brand" href="/" aria-label="Zhichengxin home"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name">{company.brand}<small>WIRE & CABLE</small></span></a>
+        <a class="skip-link" href="#main" data-cms-copy {...copy.edit("text_2")}>{copy.text("text_2")}</a>
+        <a class="brand" href="/" aria-label="Zhichengxin home"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name"><span data-cms-copy {...companyCopy.edit("company_brand")}>{companyCopy.text("company_brand")}</span><small data-cms-copy {...copy.edit("text_3")}>{copy.text("text_3")}</small></span></a>
         <nav id="main-nav" class="main-nav" aria-label="Main navigation">{menu.map((item) => <a href={item.url} aria-current={(item.url === "/" ? currentPath === "/" : currentPath.startsWith(item.url)) ? "page" : undefined}>{item.label}</a>)}</nav>
-        <button class="btn btn--primary nav-quote" data-quote>Get a Quote <ArrowUpRight size={17} /></button>
+        <button class="btn btn--primary nav-quote" data-quote><span data-cms-copy {...copy.edit("text_4")}>{copy.text("text_4")}</span><ArrowUpRight size={17} /></button>
         <button class="icon-btn mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><Menu size={23} /></button>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-grid">
-        <div><a class="brand footer-brand" href="/"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name">{company.brand}<small>WIRE & CABLE</small></span></a><p>Audio connections, made to your specification.</p><p class="footer-company">{company.name}</p></div>
-        <div><h2>Explore</h2>{navigation.slice(1).map((item) => <a href={item.url}>{item.label}</a>)}</div>
-        <div><h2>Product range</h2><a href="/products?category=microphone">Microphone cables</a><a href="/products?category=signal">Audio signal cables</a><a href="/products?category=speaker">Speaker cables</a><a href="/products?category=harness">Custom cable harnesses</a></div>
-        <div><h2>Talk to our team</h2><a href={`mailto:${company.email}`}>{company.email}</a><a href={company.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {company.phone} <ArrowUpRight size={14} /></a><p><MapPin size={16} /> Foshan, Guangdong, China</p><a href="/contact" class="footer-address">View factory address <ArrowUpRight size={14} /></a></div>
+        <div><a class="brand footer-brand" href="/"><span class="brand-symbol" aria-hidden="true">Z<span>C</span>X</span><span class="brand-name"><span data-cms-copy {...companyCopy.edit("company_brand")}>{companyCopy.text("company_brand")}</span><small data-cms-copy {...copy.edit("text_5")}>{copy.text("text_5")}</small></span></a><p data-cms-copy {...copy.edit("text_6")}>{copy.text("text_6")}</p><p class="footer-company"><span data-cms-copy {...companyCopy.edit("company_name")}>{companyCopy.text("company_name")}</span></p></div>
+        <div><h2 data-cms-copy {...copy.edit("text_7")}>{copy.text("text_7")}</h2>{navigation.slice(1).map((item) => <a href={item.url}>{item.label}</a>)}</div>
+        <div><h2 data-cms-copy {...copy.edit("text_8")}>{copy.text("text_8")}</h2><a href="/products?category=microphone" data-cms-copy {...copy.edit("text_9")}>{copy.text("text_9")}</a><a href="/products?category=signal" data-cms-copy {...copy.edit("text_10")}>{copy.text("text_10")}</a><a href="/products?category=speaker" data-cms-copy {...copy.edit("text_11")}>{copy.text("text_11")}</a><a href="/products?category=harness" data-cms-copy {...copy.edit("text_12")}>{copy.text("text_12")}</a></div>
+        <div><h2 data-cms-copy {...copy.edit("text_13")}>{copy.text("text_13")}</h2><a href={`mailto:${companyCopy.text("company_email")}`}><span data-cms-copy {...companyCopy.edit("company_email")}>{companyCopy.text("company_email")}</span></a><a href={companyCopy.text("company_whatsapp")} target="_blank" rel="noopener noreferrer"><span data-cms-copy {...copy.edit("text_14")}>{copy.text("text_14")}</span><span data-cms-copy {...companyCopy.edit("company_phone")}>{companyCopy.text("company_phone")}</span> <ArrowUpRight size={14} /></a><p><MapPin size={16} /><span data-cms-copy {...copy.edit("text_15")}>{copy.text("text_15")}</span></p><a href="/contact" class="footer-address"><span data-cms-copy {...copy.edit("text_16")}>{copy.text("text_16")}</span><ArrowUpRight size={14} /></a></div>
       </div>
-      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Zhichengxin Wire & Cable</span><div><a href="/privacy">Privacy notice</a><a href="/image-credits">Image credits</a></div></div>
+      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()}{" "}<span data-cms-copy {...copy.edit("text_17")}>{copy.text("text_17")}</span></span><div><a href="/privacy" data-cms-copy {...copy.edit("text_18")}>{copy.text("text_18")}</a><a href="/image-credits" data-cms-copy {...copy.edit("text_19")}>{copy.text("text_19")}</a></div></div>
     </footer>
-    <div class="floating-contact"><button class="floating-quote" data-quote><Mail size={18} /><span>Get a Quote</span></button><a class="whatsapp" href={company.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><MessageCircle size={27} /></a></div>
-    <dialog id="quote-dialog" aria-labelledby="quote-heading"><div class="dialog-head"><p class="eyebrow">Factory direct / OEM & ODM</p><button class="icon-btn" data-close-quote aria-label="Close quote form"><X size={24} /></button></div><h2 id="quote-heading">Let's build your cable.</h2><p>Tell us what you need. Our team will confirm the configuration, pricing and delivery schedule.</p><InquiryForm id="quote" /></dialog>
+    <div class="floating-contact"><button class="floating-quote" data-quote><Mail size={18} /><span data-cms-copy {...copy.edit("text_20")}>{copy.text("text_20")}</span></button><a class="whatsapp" href={companyCopy.text("company_whatsapp")} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><MessageCircle size={27} /></a></div>
+    <dialog id="quote-dialog" aria-labelledby="quote-heading"><div class="dialog-head"><p class="eyebrow" data-cms-copy {...copy.edit("text_21")}>{copy.text("text_21")}</p><button class="icon-btn" data-close-quote aria-label="Close quote form"><X size={24} /></button></div><h2 id="quote-heading" data-cms-copy {...copy.edit("text_22")}>{copy.text("text_22")}</h2><p data-cms-copy {...copy.edit("text_23")}>{copy.text("text_23")}</p><InquiryForm id="quote" /></dialog>
     <script src="../scripts/site.ts"></script>
     <script is:inline type="module" src="/assets/motion/motion.js"></script>
     <script is:inline type="module" src="/assets/moments/moments.js"></script>

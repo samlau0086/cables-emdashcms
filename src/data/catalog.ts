@@ -1,8 +1,10 @@
 import defaults from "../../seed/catalog.json";
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import type { PortableTextBlock } from "emdash";
+import type { ContentEntry } from "emdash";
 
 export type CatalogProduct = (typeof defaults)[number] & {
+  edit?: ContentEntry["edit"];
   hasConfigurationSheet?: boolean;
   content?: PortableTextBlock[];
   featured_image?: { id: string; src?: string; alt?: string };
@@ -30,7 +32,9 @@ const initialProducts: CatalogProduct[] = defaults.map((p) => normalize(p.slug, 
 export async function getCatalog() {
   const result = await getEmDashCollection("products", { status: "published", limit: 100, orderBy: { title: "asc" } });
   // 旧数据库尚未安装模型时使用初始目录，已安装但清空的目录尊重编辑结果。
-  return { products: result.error ? initialProducts : result.entries.map((entry) => normalize(entry.id, entry.data as unknown as Record<string, unknown>)), cacheHint: result.cacheHint };
+  return { products: result.error ? initialProducts : result.entries.map((entry) => ({
+    ...normalize(entry.id, entry.data as unknown as Record<string, unknown>), edit: entry.edit,
+  })), cacheHint: result.cacheHint };
 }
 export async function getProduct(slug: string) {
   const result = await getEmDashEntry("products", slug);

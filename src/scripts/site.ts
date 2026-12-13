@@ -118,13 +118,11 @@ if (carousel) {
   document.addEventListener("visibilitychange", updateTimer);
   show(0); updateTimer();
 }
-document.querySelectorAll<HTMLButtonElement>("[data-gallery-image]").forEach((button) => {
+document.querySelectorAll<HTMLButtonElement>("[data-gallery-image]").forEach((button, selectedIndex) => {
   button.addEventListener("click", () => {
-    const main = document.querySelector<HTMLImageElement>(".gallery-main img");
-    if (!main) return;
-    main.src = button.dataset.galleryImage!;
-    main.alt = button.dataset.galleryAlt ?? "";
-    main.removeAttribute("srcset");
+    document.querySelectorAll<HTMLElement>("[data-gallery-panel]").forEach((panel, index) => {
+      panel.hidden = index !== selectedIndex;
+    });
     document.querySelectorAll("[data-gallery-image]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
   });
 });

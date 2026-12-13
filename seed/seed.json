@@ -296,6 +296,1151 @@
           "type": "string"
         }
       ]
+    },
+    {
+      "slug": "site_home",
+      "label": "首页",
+      "labelSingular": "首页",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "image_1",
+          "label": "图片 1：Stranded copper conductors in speaker cable, reference image",
+          "type": "image"
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Factory direct · Foshan, China",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Audio cables.\nBuilt for your brand.",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. Professional audio cables and custom assemblies.\nF",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Explore our cables",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. OEM / ODM services",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. OFC conductors",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Custom termination",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Private label",
+          "type": "text"
+        },
+        {
+          "slug": "image_2",
+          "label": "图片 2：Male and female XLR cable connectors",
+          "type": "image"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Your specification. Our production.",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. From your drawing\nto your next delivery.",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. Choose the gauge, length, connectors and packaging",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. Discuss your project",
+          "type": "text"
+        },
+        {
+          "slug": "text_13",
+          "label": "13. View custom options",
+          "type": "text"
+        },
+        {
+          "slug": "text_14",
+          "label": "14. Sampling: 3–7 days · Schedule confirmed with your ",
+          "type": "text"
+        },
+        {
+          "slug": "text_15",
+          "label": "15. Manufacturer & wholesale supplier",
+          "type": "text"
+        },
+        {
+          "slug": "text_16",
+          "label": "16. Direct from Foshan",
+          "type": "text"
+        },
+        {
+          "slug": "text_17",
+          "label": "17. OEM / ODM cable assemblies",
+          "type": "text"
+        },
+        {
+          "slug": "text_18",
+          "label": "18. Made to your requirements",
+          "type": "text"
+        },
+        {
+          "slug": "text_19",
+          "label": "19. Specification-led production",
+          "type": "text"
+        },
+        {
+          "slug": "text_20",
+          "label": "20. Sample approval before bulk",
+          "type": "text"
+        },
+        {
+          "slug": "text_21",
+          "label": "21. Our product range",
+          "type": "text"
+        },
+        {
+          "slug": "text_22",
+          "label": "22. The right connection.\nFor every application.",
+          "type": "text"
+        },
+        {
+          "slug": "text_23",
+          "label": "23. View all products",
+          "type": "text"
+        },
+        {
+          "slug": "image_3",
+          "label": "图片 3：Stranded copper cable conductors",
+          "type": "image"
+        },
+        {
+          "slug": "text_24",
+          "label": "24. Behind every connection",
+          "type": "text"
+        },
+        {
+          "slug": "text_25",
+          "label": "25. Cable manufacturing.\nUnder one roof.",
+          "type": "text"
+        },
+        {
+          "slug": "text_26",
+          "label": "26. From extrusion and braiding to finished assemblies",
+          "type": "text"
+        },
+        {
+          "slug": "text_27",
+          "label": "27. Production built around your cable",
+          "type": "text"
+        },
+        {
+          "slug": "text_28",
+          "label": "28. Conductor gauge, shielding and jacket options matc",
+          "type": "text"
+        },
+        {
+          "slug": "text_29",
+          "label": "29. Quality requirements agreed upfront",
+          "type": "text"
+        },
+        {
+          "slug": "text_30",
+          "label": "30. Confirm pinouts, construction and inspection crite",
+          "type": "text"
+        },
+        {
+          "slug": "text_31",
+          "label": "31. A schedule you can plan around",
+          "type": "text"
+        },
+        {
+          "slug": "text_32",
+          "label": "32. 3–7 day prototyping and 15–20 day bulk delivery ta",
+          "type": "text"
+        },
+        {
+          "slug": "text_33",
+          "label": "33. Meet our factory",
+          "type": "text"
+        },
+        {
+          "slug": "text_34",
+          "label": "34. OEM / ODM manufacturing",
+          "type": "text"
+        },
+        {
+          "slug": "text_35",
+          "label": "35. Your cable. Your logo. Your market.",
+          "type": "text"
+        },
+        {
+          "slug": "text_36",
+          "label": "36. Custom conductors, connectors, lengths and packagi",
+          "type": "text"
+        },
+        {
+          "slug": "text_37",
+          "label": "37. Build your cable",
+          "type": "text"
+        },
+        {
+          "slug": "text_38",
+          "label": "38. Start a conversation",
+          "type": "text"
+        },
+        {
+          "slug": "text_39",
+          "label": "39. Tell us what\nyou need to connect.",
+          "type": "text"
+        },
+        {
+          "slug": "text_40",
+          "label": "40. Send your cable requirements, drawing or reference",
+          "type": "text"
+        },
+        {
+          "slug": "text_41",
+          "label": "41. WhatsApp",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_about",
+      "label": "关于工厂",
+      "labelSingular": "关于工厂",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Foshan, Guangdong · China",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Zhichengxin\nWire & Cable.",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. Audio cable manufacturing for brands, system integ",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Our company",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. From raw materials\nto audio connections.",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Talk to our team",
+          "type": "text"
+        },
+        {
+          "slug": "image_1",
+          "label": "图片 1：Recording studio application reference",
+          "type": "image"
+        },
+        {
+          "slug": "image_2",
+          "label": "图片 2：Cable harness construction reference",
+          "type": "image"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Manufacturing & quality",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. A specification.\nA sample. A standard.",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Our extrusion and braiding capabilities support cu",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Conductor and jacket material selection",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. Connector, pinout and assembly review",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. Sample evaluation before bulk approval",
+          "type": "text"
+        },
+        {
+          "slug": "text_13",
+          "label": "13. Order-specific inspection requirements",
+          "type": "text"
+        },
+        {
+          "slug": "text_14",
+          "label": "14. Packaging and shipment confirmation",
+          "type": "text"
+        },
+        {
+          "slug": "text_15",
+          "label": "15. Factory documentation",
+          "type": "text"
+        },
+        {
+          "slug": "text_16",
+          "label": "16. See the production behind your order.",
+          "type": "text"
+        },
+        {
+          "slug": "text_17",
+          "label": "17. Ask our team for current workshop and warehouse ph",
+          "type": "text"
+        },
+        {
+          "slug": "text_18",
+          "label": "18. Certification scope and test reports depend on the",
+          "type": "text"
+        },
+        {
+          "slug": "text_19",
+          "label": "19. Request factory information",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_customization",
+      "label": "OEM/ODM",
+      "labelSingular": "OEM/ODM",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. For audio brands, integrators & distributors",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Custom audio cables.\nFrom the inside out.",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. Specify every layer of your cable, from the copper",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Discuss your specification",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. Built around your requirements.",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Bring a drawing, a reference sample or a list of r",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Connector brands & sourcing",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Tell us your preferred connector brand, series and",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. 500 pcs",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Starting MOQ for custom assemblies",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. 3–7 days",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. Rapid prototyping target",
+          "type": "text"
+        },
+        {
+          "slug": "text_13",
+          "label": "13. 15–20 days",
+          "type": "text"
+        },
+        {
+          "slug": "text_14",
+          "label": "14. Bulk production target",
+          "type": "text"
+        },
+        {
+          "slug": "text_15",
+          "label": "15. MOQ and timing depend on materials, configuration ",
+          "type": "text"
+        },
+        {
+          "slug": "text_16",
+          "label": "16. Your next production run",
+          "type": "text"
+        },
+        {
+          "slug": "text_17",
+          "label": "17. Start with your cable drawing.",
+          "type": "text"
+        },
+        {
+          "slug": "text_18",
+          "label": "18. Include connector references, pinout, length, quan",
+          "type": "text"
+        },
+        {
+          "slug": "text_19",
+          "label": "19. Request a quotation",
+          "type": "text"
+        },
+        {
+          "slug": "capability_0_title",
+          "label": "Conductor & shielding",
+          "type": "text"
+        },
+        {
+          "slug": "capability_0_description",
+          "label": "Custom OFC gauge (AWG), braided or spiral shielding density,",
+          "type": "text"
+        },
+        {
+          "slug": "capability_0_detail",
+          "label": "Built around your application",
+          "type": "text"
+        },
+        {
+          "slug": "capability_1_title",
+          "label": "Connectors & termination",
+          "type": "text"
+        },
+        {
+          "slug": "capability_1_description",
+          "label": "XLR, 6.35 mm TRS / TS, RCA, Speakon and DMX options with gol",
+          "type": "text"
+        },
+        {
+          "slug": "capability_1_detail",
+          "label": "Specify both ends",
+          "type": "text"
+        },
+        {
+          "slug": "capability_2_title",
+          "label": "Length & color",
+          "type": "text"
+        },
+        {
+          "slug": "capability_2_description",
+          "label": "From 0.5 m patch cables to 100 m / 300 m spools, with multi-",
+          "type": "text"
+        },
+        {
+          "slug": "capability_2_detail",
+          "label": "From patch cables to bulk reels",
+          "type": "text"
+        },
+        {
+          "slug": "capability_3_title",
+          "label": "Branding & packaging",
+          "type": "text"
+        },
+        {
+          "slug": "capability_3_description",
+          "label": "Laser or inkjet jacket printing, custom mold design, retail ",
+          "type": "text"
+        },
+        {
+          "slug": "capability_3_detail",
+          "label": "Your brand, ready for delivery",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_contact",
+      "label": "联系我们",
+      "labelSingular": "联系我们",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Direct to our factory team",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Let's talk cables.",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. Share your application and specifications. We will",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Email inquiries",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. WhatsApp",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Factory address",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Request your quotation.",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Planning a factory visit?",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Contact us in advance to arrange a visit and confi",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Arrange a visit",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_products",
+      "label": "产品中心",
+      "labelSingular": "产品中心",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Professional audio connections",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Our cable range.",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. For the stage, the studio and your next installati",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Product categories",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. Need a custom build?",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Start with your drawing, pinout or reference cable",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. View OEM / ODM",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. No products in this category yet.",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Contact our team to discuss your cable requirement",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Contact our team",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_shared",
+      "label": "全站公共内容",
+      "labelSingular": "全站公共内容",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Audio cable manufacturing · Foshan, China",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Skip to content",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. WIRE & CABLE",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Get a Quote",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. WIRE & CABLE",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Audio connections, made to your specification.",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Explore",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Product range",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Microphone cables",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Audio signal cables",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. Speaker cables",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. Custom cable harnesses",
+          "type": "text"
+        },
+        {
+          "slug": "text_13",
+          "label": "13. Talk to our team",
+          "type": "text"
+        },
+        {
+          "slug": "text_14",
+          "label": "14. WhatsApp",
+          "type": "text"
+        },
+        {
+          "slug": "text_15",
+          "label": "15. Foshan, Guangdong, China",
+          "type": "text"
+        },
+        {
+          "slug": "text_16",
+          "label": "16. View factory address",
+          "type": "text"
+        },
+        {
+          "slug": "text_17",
+          "label": "17. Zhichengxin Wire & Cable",
+          "type": "text"
+        },
+        {
+          "slug": "text_18",
+          "label": "18. Privacy notice",
+          "type": "text"
+        },
+        {
+          "slug": "text_19",
+          "label": "19. Image credits",
+          "type": "text"
+        },
+        {
+          "slug": "text_20",
+          "label": "20. Get a Quote",
+          "type": "text"
+        },
+        {
+          "slug": "text_21",
+          "label": "21. Factory direct / OEM & ODM",
+          "type": "text"
+        },
+        {
+          "slug": "text_22",
+          "label": "22. Let's build your cable.",
+          "type": "text"
+        },
+        {
+          "slug": "text_23",
+          "label": "23. Tell us what you need. Our team will confirm the c",
+          "type": "text"
+        },
+        {
+          "slug": "company_name",
+          "label": "Foshan Zhichengxin Wire & Cable Co., Ltd.",
+          "type": "text"
+        },
+        {
+          "slug": "company_brand",
+          "label": "ZHICHENGXIN",
+          "type": "text"
+        },
+        {
+          "slug": "company_email",
+          "label": "hanhuiwang0@gmail.com",
+          "type": "text"
+        },
+        {
+          "slug": "company_phone",
+          "label": "+852 9329 0532",
+          "type": "text"
+        },
+        {
+          "slug": "company_whatsapp",
+          "label": "https://wa.me/85293290532",
+          "type": "text"
+        },
+        {
+          "slug": "company_address",
+          "label": "No. F150, 1st Floor, Block F, Xinggang International Plaza, ",
+          "type": "text"
+        },
+        {
+          "slug": "company_about",
+          "label": "Foshan Zhichengxin Wire & Cable Co., Ltd. is a professional ",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_process",
+      "label": "生产流程",
+      "labelSingular": "生产流程",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. From specification to shipment",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Your cable.\nOur production.",
+          "type": "text"
+        },
+        {
+          "slug": "step_0_title",
+          "label": "Define your cable",
+          "type": "text"
+        },
+        {
+          "slug": "step_0_body",
+          "label": "Share your drawing, connector references, target length and ",
+          "type": "text"
+        },
+        {
+          "slug": "step_0_image",
+          "label": "step_0_image",
+          "type": "image"
+        },
+        {
+          "slug": "step_1_title",
+          "label": "Approve your sample",
+          "type": "text"
+        },
+        {
+          "slug": "step_1_body",
+          "label": "Check the assembly, pinout, jacket printing and packaging be",
+          "type": "text"
+        },
+        {
+          "slug": "step_1_image",
+          "label": "step_1_image",
+          "type": "image"
+        },
+        {
+          "slug": "step_2_title",
+          "label": "Plan your delivery",
+          "type": "text"
+        },
+        {
+          "slug": "step_2_body",
+          "label": "Confirm quantity, quality requirements and the shipment sche",
+          "type": "text"
+        },
+        {
+          "slug": "step_2_image",
+          "label": "step_2_image",
+          "type": "image"
+        }
+      ]
+    },
+    {
+      "slug": "site_privacy",
+      "label": "隐私声明",
+      "labelSingular": "隐私声明",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Privacy notice",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. This website provides product information and ways",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. about a business inquiry.",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Inquiry forms",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. When you submit an inquiry, the information you pr",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Information you share",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Your name, email, company, estimated quantity, pro",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Retention and deletion",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. We retain inquiry records while they are needed to",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. and identify the inquiry. We will review the reque",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. External services",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. If you choose to continue via email or WhatsApp, t",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_credits",
+      "label": "图片来源",
+      "labelSingular": "图片来源",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Image credits",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. These photographs illustrate connector types, cabl",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. . Licensed under",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. : resized and displayed with layout cropping; no c",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. Original file and attribution",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Website image",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Recording studio",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Photograph supplied through",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. , used under the",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. . Resized and cropped for layout.",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. Unsplash, original image",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. Unsplash License",
+          "type": "text"
+        },
+        {
+          "slug": "text_13",
+          "label": "13. Website assets",
+          "type": "text"
+        },
+        {
+          "slug": "text_14",
+          "label": "14. Interface icons: Lucide, ISC License. Archivo type",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "site_product_detail",
+      "label": "产品详情公共文案",
+      "labelSingular": "产品详情公共文案",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "名称",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "text_1",
+          "label": "1. Applications",
+          "type": "text"
+        },
+        {
+          "slug": "text_2",
+          "label": "2. Custom length, jacket and termination",
+          "type": "text"
+        },
+        {
+          "slug": "text_3",
+          "label": "3. Private-label printing and packaging",
+          "type": "text"
+        },
+        {
+          "slug": "text_4",
+          "label": "4. Sample approval before bulk production",
+          "type": "text"
+        },
+        {
+          "slug": "text_5",
+          "label": "5. Get a Quote",
+          "type": "text"
+        },
+        {
+          "slug": "text_6",
+          "label": "6. Download PDF",
+          "type": "text"
+        },
+        {
+          "slug": "text_7",
+          "label": "7. Images illustrate cable and connector types. Final",
+          "type": "text"
+        },
+        {
+          "slug": "text_8",
+          "label": "8. Configuration guide",
+          "type": "text"
+        },
+        {
+          "slug": "text_9",
+          "label": "9. Cable specifications.",
+          "type": "text"
+        },
+        {
+          "slug": "text_10",
+          "label": "10. Available options for your quotation. Electrical v",
+          "type": "text"
+        },
+        {
+          "slug": "text_11",
+          "label": "11. Explore more cables.",
+          "type": "text"
+        },
+        {
+          "slug": "text_12",
+          "label": "12. View all products",
+          "type": "text"
+        }
+      ]
     }
   ],
   "taxonomies": [
@@ -679,6 +1824,331 @@
         "data": {
           "title": "Factory documentation",
           "gallery": []
+        }
+      }
+    ],
+    "site_home": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "首页",
+          "image_1": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/speaker.jpg",
+            "alt": "Stranded copper conductors in speaker cable, reference image"
+          },
+          "text_1": "Factory direct · Foshan, China",
+          "text_2": "Audio cables.\nBuilt for your brand.",
+          "text_3": "Professional audio cables and custom assemblies.\nFrom conductor to connector, made to your specification.",
+          "text_4": "Explore our cables",
+          "text_5": "OEM / ODM services",
+          "text_6": "OFC conductors",
+          "text_7": "Custom termination",
+          "text_8": "Private label",
+          "image_2": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/xlr.jpg",
+            "alt": "Male and female XLR cable connectors"
+          },
+          "text_9": "Your specification. Our production.",
+          "text_10": "From your drawing\nto your next delivery.",
+          "text_11": "Choose the gauge, length, connectors and packaging.\nCustom assemblies from 500 pcs.",
+          "text_12": "Discuss your project",
+          "text_13": "View custom options",
+          "text_14": "Sampling: 3–7 days · Schedule confirmed with your quotation",
+          "text_15": "Manufacturer & wholesale supplier",
+          "text_16": "Direct from Foshan",
+          "text_17": "OEM / ODM cable assemblies",
+          "text_18": "Made to your requirements",
+          "text_19": "Specification-led production",
+          "text_20": "Sample approval before bulk",
+          "text_21": "Our product range",
+          "text_22": "The right connection.\nFor every application.",
+          "text_23": "View all products",
+          "image_3": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/speaker.jpg",
+            "alt": "Stranded copper cable conductors"
+          },
+          "text_24": "Behind every connection",
+          "text_25": "Cable manufacturing.\nUnder one roof.",
+          "text_26": "From extrusion and braiding to finished assemblies, our Foshan team brings production and quality control together.",
+          "text_27": "Production built around your cable",
+          "text_28": "Conductor gauge, shielding and jacket options matched to your application.",
+          "text_29": "Quality requirements agreed upfront",
+          "text_30": "Confirm pinouts, construction and inspection criteria against an approved sample.",
+          "text_31": "A schedule you can plan around",
+          "text_32": "3–7 day prototyping and 15–20 day bulk delivery targets, confirmed per order.",
+          "text_33": "Meet our factory",
+          "text_34": "OEM / ODM manufacturing",
+          "text_35": "Your cable. Your logo. Your market.",
+          "text_36": "Custom conductors, connectors, lengths and packaging for brands and integrators.",
+          "text_37": "Build your cable",
+          "text_38": "Start a conversation",
+          "text_39": "Tell us what\nyou need to connect.",
+          "text_40": "Send your cable requirements, drawing or reference. We will help define the configuration and prepare a quotation.",
+          "text_41": "WhatsApp"
+        }
+      }
+    ],
+    "site_about": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "关于工厂",
+          "text_1": "Foshan, Guangdong · China",
+          "text_2": "Zhichengxin\nWire & Cable.",
+          "text_3": "Audio cable manufacturing for brands, system integrators and wholesale distributors.",
+          "text_4": "Our company",
+          "text_5": "From raw materials\nto audio connections.",
+          "text_6": "Talk to our team",
+          "image_1": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/studio.jpg",
+            "alt": "Recording studio application reference"
+          },
+          "image_2": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/harness.jpg",
+            "alt": "Cable harness construction reference"
+          },
+          "text_7": "Manufacturing & quality",
+          "text_8": "A specification.\nA sample. A standard.",
+          "text_9": "Our extrusion and braiding capabilities support custom conductor, shielding and jacket requirements. We agree the inspection criteria with you before production.",
+          "text_10": "Conductor and jacket material selection",
+          "text_11": "Connector, pinout and assembly review",
+          "text_12": "Sample evaluation before bulk approval",
+          "text_13": "Order-specific inspection requirements",
+          "text_14": "Packaging and shipment confirmation",
+          "text_15": "Factory documentation",
+          "text_16": "See the production behind your order.",
+          "text_17": "Ask our team for current workshop and warehouse photographs, a production walkthrough and documents relevant to your cable configuration.",
+          "text_18": "Certification scope and test reports depend on the product and destination market. Please specify your requirements when requesting a quotation.",
+          "text_19": "Request factory information"
+        }
+      }
+    ],
+    "site_customization": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "OEM/ODM",
+          "text_1": "For audio brands, integrators & distributors",
+          "text_2": "Custom audio cables.\nFrom the inside out.",
+          "text_3": "Specify every layer of your cable, from the copper conductor to the carton it arrives in.",
+          "text_4": "Discuss your specification",
+          "text_5": "Built around your requirements.",
+          "text_6": "Bring a drawing, a reference sample or a list of requirements.",
+          "text_7": "Connector brands & sourcing",
+          "text_8": "Tell us your preferred connector brand, series and part number. We confirm sourcing, availability and compatibility before quotation.",
+          "text_9": "500 pcs",
+          "text_10": "Starting MOQ for custom assemblies",
+          "text_11": "3–7 days",
+          "text_12": "Rapid prototyping target",
+          "text_13": "15–20 days",
+          "text_14": "Bulk production target",
+          "text_15": "MOQ and timing depend on materials, configuration and sample approval. Your quotation confirms the final schedule.",
+          "text_16": "Your next production run",
+          "text_17": "Start with your cable drawing.",
+          "text_18": "Include connector references, pinout, length, quantity and destination.",
+          "text_19": "Request a quotation",
+          "capability_0_title": "Conductor & shielding",
+          "capability_0_description": "Custom OFC gauge (AWG), braided or spiral shielding density, and PVC, TPE or nylon-braided jackets.",
+          "capability_0_detail": "Built around your application",
+          "capability_1_title": "Connectors & termination",
+          "capability_1_description": "XLR, 6.35 mm TRS / TS, RCA, Speakon and DMX options with gold-plated or nickel-plated contacts.",
+          "capability_1_detail": "Specify both ends",
+          "capability_2_title": "Length & color",
+          "capability_2_description": "From 0.5 m patch cables to 100 m / 300 m spools, with multi-color jackets and ring coding.",
+          "capability_2_detail": "From patch cables to bulk reels",
+          "capability_3_title": "Branding & packaging",
+          "capability_3_description": "Laser or inkjet jacket printing, custom mold design, retail blister packs and bulk export cartons.",
+          "capability_3_detail": "Your brand, ready for delivery"
+        }
+      }
+    ],
+    "site_contact": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "联系我们",
+          "text_1": "Direct to our factory team",
+          "text_2": "Let's talk cables.",
+          "text_3": "Share your application and specifications. We will help you move from requirements to a production quotation.",
+          "text_4": "Email inquiries",
+          "text_5": "WhatsApp",
+          "text_6": "Factory address",
+          "text_7": "Request your quotation.",
+          "text_8": "Planning a factory visit?",
+          "text_9": "Contact us in advance to arrange a visit and confirm the meeting location.",
+          "text_10": "Arrange a visit"
+        }
+      }
+    ],
+    "site_products": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "产品中心",
+          "text_1": "Professional audio connections",
+          "text_2": "Our cable range.",
+          "text_3": "For the stage, the studio and your next installation. Supplied in bulk or assembled to your specification.",
+          "text_4": "Product categories",
+          "text_5": "Need a custom build?",
+          "text_6": "Start with your drawing, pinout or reference cable.",
+          "text_7": "View OEM / ODM",
+          "text_8": "No products in this category yet.",
+          "text_9": "Contact our team to discuss your cable requirements.",
+          "text_10": "Contact our team"
+        }
+      }
+    ],
+    "site_shared": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "全站公共内容",
+          "text_1": "Audio cable manufacturing · Foshan, China",
+          "text_2": "Skip to content",
+          "text_3": "WIRE & CABLE",
+          "text_4": "Get a Quote",
+          "text_5": "WIRE & CABLE",
+          "text_6": "Audio connections, made to your specification.",
+          "text_7": "Explore",
+          "text_8": "Product range",
+          "text_9": "Microphone cables",
+          "text_10": "Audio signal cables",
+          "text_11": "Speaker cables",
+          "text_12": "Custom cable harnesses",
+          "text_13": "Talk to our team",
+          "text_14": "WhatsApp",
+          "text_15": "Foshan, Guangdong, China",
+          "text_16": "View factory address",
+          "text_17": "Zhichengxin Wire & Cable",
+          "text_18": "Privacy notice",
+          "text_19": "Image credits",
+          "text_20": "Get a Quote",
+          "text_21": "Factory direct / OEM & ODM",
+          "text_22": "Let's build your cable.",
+          "text_23": "Tell us what you need. Our team will confirm the configuration, pricing and delivery schedule.",
+          "company_name": "Foshan Zhichengxin Wire & Cable Co., Ltd.",
+          "company_brand": "ZHICHENGXIN",
+          "company_email": "hanhuiwang0@gmail.com",
+          "company_phone": "+852 9329 0532",
+          "company_whatsapp": "https://wa.me/85293290532",
+          "company_address": "No. F150, 1st Floor, Block F, Xinggang International Plaza, Jianshe Avenue, Huangqi, Dali Town, Nanhai District, Foshan City, Guangdong Province, China",
+          "company_about": "Foshan Zhichengxin Wire & Cable Co., Ltd. is a professional manufacturer and wholesale supplier specializing in high-performance audio cables, signal wires, and customized cable assemblies. Located in Foshan, Guangdong, China, we integrate R&D, manufacturing, and strict quality control to serve global audio brands, system integrators, and wholesale distributors. With advanced extrusion and braiding equipment, we provide reliable, noise-free connectivity solutions tailored to professional stage, studio, and commercial audio applications."
+        }
+      }
+    ],
+    "site_process": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "生产流程",
+          "text_1": "From specification to shipment",
+          "text_2": "Your cable.\nOur production.",
+          "step_0_title": "Define your cable",
+          "step_0_body": "Share your drawing, connector references, target length and application.",
+          "step_0_image": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/xlr-detail.jpg",
+            "alt": "XLR connector contact detail"
+          },
+          "step_1_title": "Approve your sample",
+          "step_1_body": "Check the assembly, pinout, jacket printing and packaging before bulk production.",
+          "step_1_image": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/harness.jpg",
+            "alt": "Laced wiring assembly detail"
+          },
+          "step_2_title": "Plan your delivery",
+          "step_2_body": "Confirm quantity, quality requirements and the shipment schedule with our team.",
+          "step_2_image": {
+            "provider": "external",
+            "id": "",
+            "src": "/media/speaker.jpg",
+            "alt": "Copper conductor strands"
+          }
+        }
+      }
+    ],
+    "site_privacy": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "隐私声明",
+          "text_1": "Privacy notice",
+          "text_2": "This website provides product information and ways to contact",
+          "text_3": "about a business inquiry.",
+          "text_4": "Inquiry forms",
+          "text_5": "When you submit an inquiry, the information you provide is sent to our website and stored as a private draft in its content database. Authorized staff can review it in the EmDash administration area and contact you about your quotation. Submissions are not published on the public website.",
+          "text_6": "Information you share",
+          "text_7": "Your name, email, company, estimated quantity, product interest, and cable requirements are collected to prepare and follow up on your quotation. Share only information needed for your inquiry and avoid sending confidential drawings before agreeing how they should be handled.",
+          "text_8": "Retention and deletion",
+          "text_9": "We retain inquiry records while they are needed to respond, manage the business relationship, or meet applicable record-keeping requirements. To request access, correction, or deletion, contact",
+          "text_10": "and identify the inquiry. We will review the request and applicable obligations.",
+          "text_11": "External services",
+          "text_12": "If you choose to continue via email or WhatsApp, those services process the message under their own terms and privacy policies. The website loads Archivo through Google Fonts, which receives the connection information needed to deliver it. We have not added advertising or analytics tracking."
+        }
+      }
+    ],
+    "site_credits": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "图片来源",
+          "text_1": "Image credits",
+          "text_2": "These photographs illustrate connector types, cable construction and audio applications. They are third-party reference images and do not document Zhichengxin products, employees or factory premises.",
+          "text_3": ". Licensed under",
+          "text_4": ": resized and displayed with layout cropping; no content changes.",
+          "text_5": "Original file and attribution",
+          "text_6": "Website image",
+          "text_7": "Recording studio",
+          "text_8": "Photograph supplied through",
+          "text_9": ", used under the",
+          "text_10": ". Resized and cropped for layout.",
+          "text_11": "Unsplash, original image",
+          "text_12": "Unsplash License",
+          "text_13": "Website assets",
+          "text_14": "Interface icons: Lucide, ISC License. Archivo typeface: Omnibus-Type, SIL Open Font License. Cable and connector trademarks belong to their respective owners."
+        }
+      }
+    ],
+    "site_product_detail": [
+      {
+        "slug": "content",
+        "status": "published",
+        "data": {
+          "title": "产品详情公共文案",
+          "text_1": "Applications",
+          "text_2": "Custom length, jacket and termination",
+          "text_3": "Private-label printing and packaging",
+          "text_4": "Sample approval before bulk production",
+          "text_5": "Get a Quote",
+          "text_6": "Download PDF",
+          "text_7": "Images illustrate cable and connector types. Final construction and performance are confirmed with your approved specification.",
+          "text_8": "Configuration guide",
+          "text_9": "Cable specifications.",
+          "text_10": "Available options for your quotation. Electrical values, tolerances and compliance documents are confirmed for the final configuration.",
+          "text_11": "Explore more cables.",
+          "text_12": "View all products"
         }
       }
     ]

@@ -7,5 +7,19 @@ const credits = [
   {name:"Speaker cable conductors",file:"Lautsprecherkabel_Makro_nah.jpg",author:"RobertKuhlmann",license:"CC BY-SA 3.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/3.0/",path:"speaker.jpg"},
   {name:"Cable lacing installation",file:"Cable_lacing_installation.jpg",author:"Original Flickr contributor, as credited on the source file page",license:"CC BY-SA 2.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/2.0/",path:"harness.jpg"}
 ];
+import { getSitePage } from "../data/site-pages";
+
+const copy = await getSitePage("credits");
+if (Astro.cache?.enabled) Astro.cache.set(copy.cacheHint);
 ---
-<Base title="Image credits"><div class="wrap legal prose"><h1>Image credits</h1><p>These photographs illustrate connector types, cable construction and audio applications. They are third-party reference images and do not document Zhichengxin products, employees or factory premises.</p>{credits.map((c) => <section><h2>{c.name}</h2><p>{c.author}. <a href={`https://commons.wikimedia.org/wiki/File:${c.file}`} target="_blank" rel="noopener noreferrer">Original file and attribution</a>. Licensed under <a href={c.licenseUrl}>{c.license}</a>. <a href={`/media/${c.path}`}>Website image</a>: resized and displayed with layout cropping; no content changes.</p></section>)}<h2>Recording studio</h2><p>Photograph supplied through <a href="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04">Unsplash, original image</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a>. Resized and cropped for layout.</p><h2>Website assets</h2><p>Interface icons: Lucide, ISC License. Archivo typeface: Omnibus-Type, SIL Open Font License. Cable and connector trademarks belong to their respective owners.</p></div></Base>
+<Base title="Image credits" content={copy.content}>
+  <div class="wrap legal prose">
+    <h1 data-cms-copy {...copy.edit("text_1")}>{copy.text("text_1")}</h1>
+    <p data-cms-copy {...copy.edit("text_2")}>{copy.text("text_2")}</p>
+    {credits.map((c) => <section><h2>{c.name}</h2><p>{c.author}. <a href={`https://commons.wikimedia.org/wiki/File:${c.file}`} target="_blank" rel="noopener noreferrer" data-cms-copy {...copy.edit("text_5")}>{copy.text("text_5")}</a><span data-cms-copy {...copy.edit("text_3")}>{copy.text("text_3")}</span>{" "}<a href={c.licenseUrl}>{c.license}</a>. <a href={`/media/${c.path}`} data-cms-copy {...copy.edit("text_6")}>{copy.text("text_6")}</a><span data-cms-copy {...copy.edit("text_4")}>{copy.text("text_4")}</span></p></section>)}
+    <h2 data-cms-copy {...copy.edit("text_7")}>{copy.text("text_7")}</h2>
+    <p><span data-cms-copy {...copy.edit("text_8")}>{copy.text("text_8")}</span>{" "}<a href="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04" data-cms-copy {...copy.edit("text_11")}>{copy.text("text_11")}</a><span data-cms-copy {...copy.edit("text_9")}>{copy.text("text_9")}</span>{" "}<a href="https://unsplash.com/license" data-cms-copy {...copy.edit("text_12")}>{copy.text("text_12")}</a><span data-cms-copy {...copy.edit("text_10")}>{copy.text("text_10")}</span></p>
+    <h2 data-cms-copy {...copy.edit("text_13")}>{copy.text("text_13")}</h2>
+    <p data-cms-copy {...copy.edit("text_14")}>{copy.text("text_14")}</p>
+  </div>
+</Base>
