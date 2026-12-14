@@ -905,6 +905,11 @@
         "type": "text"
       },
       {
+        "slug": "company_mobile",
+        "label": "联系电话",
+        "type": "text"
+      },
+      {
         "slug": "company_whatsapp",
         "label": "https://wa.me/85293290532",
         "type": "text"
@@ -949,6 +954,7 @@
       "company_brand": "ZHICHENGXIN",
       "company_email": "hanhuiwang0@gmail.com",
       "company_phone": "+852 9329 0532",
+      "company_mobile": "+86 13543625583",
       "company_whatsapp": "https://wa.me/85293290532",
       "company_address": "No. F150, 1st Floor, Block F, Xinggang International Plaza, Jianshe Avenue, Huangqi, Dali Town, Nanhai District, Foshan City, Guangdong Province, China",
       "company_about": "Foshan Zhichengxin Wire & Cable Co., Ltd. is a professional manufacturer and wholesale supplier specializing in high-performance audio cables, signal wires, and customized cable assemblies. Located in Foshan, Guangdong, China, we integrate R&D, manufacturing, and strict quality control to serve global audio brands, system integrators, and wholesale distributors. With advanced extrusion and braiding equipment, we provide reliable, noise-free connectivity solutions tailored to professional stage, studio, and commercial audio applications."

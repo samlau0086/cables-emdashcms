@@ -9,7 +9,7 @@ export const company = {
 };
 export const navigation = [
   { label: "Home", url: "/" }, { label: "Products", url: "/products" },
-  { label: "OEM / ODM", url: "/customization" }, { label: "About us", url: "/about" }, { label: "Contact", url: "/contact" },
+  { label: "Blog", url: "/blog" }, { label: "OEM / ODM", url: "/customization" }, { label: "About us", url: "/about" }, { label: "Contact", url: "/contact" },
 ];
 export const capabilities = [
   { title: "Conductor & shielding", description: "Custom OFC gauge (AWG), braided or spiral shielding density, and PVC, TPE or nylon-braided jackets.", detail: "Built around your application" },

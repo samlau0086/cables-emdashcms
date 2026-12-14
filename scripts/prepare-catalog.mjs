@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import categories from "../seed/product-categories.json" with { type: "json" };
 const seed = JSON.parse(readFileSync("seed/seed.json", "utf8"));
 const catalog = JSON.parse(readFileSync("seed/catalog.json", "utf8"));
 const field = (slug, label, type, extra = {}) => ({ slug, label, type, ...extra });
@@ -7,6 +8,7 @@ const models = [
   { slug: "products", label: "Products", labelSingular: "Product", urlPattern: "/products/{slug}", supports: ["drafts","revisions","preview","search","seo"], fields: [
     field("title","Title","string",{ required:true,searchable:true }),
     field("category","Category","string"),
+    field("product_category","产品类目","select",{validation:{options:categories.map(({id}) => id)}}),
     field("label","Category label","string"),field("code","Display code","string"),
     field("summary","Summary","text",{searchable:true}),field("application","Applications","string"),
     field("image","Reference image path","string"),field("alt","Reference image alt","string"),
@@ -29,12 +31,13 @@ for (const model of models) {
     const category = model.fields.find((f) => f.slug === "category");
     const index = existing.fields.findIndex((f) => f.slug === "category");
     if (category && index >= 0) existing.fields[index] = category;
+    const selection = model.fields.find((f) => f.slug === "product_category");
+    if (!existing.fields.some((f) => f.slug === "product_category")) existing.fields.push(selection);
   }
 }
 seed.meta = { ...seed.meta, name:"Zhichengxin Wire & Cable",description:"专业音频线材及 OEM/ODM 制造商英文网站" };
 seed.settings = { ...seed.settings,title:"ZHICHENGXIN",tagline:"Audio cables, made to your specification." };
-seed.menus.find((m) => m.name === "primary").items = [{label:"Home",url:"/"},{label:"Products",url:"/products"},{label:"OEM / ODM",url:"/customization"},{label:"About us",url:"/about"},{label:"Contact",url:"/contact"}].map((item) => ({type:"custom",...item}));
-seed.content.products = catalog.map(({slug,...data},i) => ({id:`product-${i+1}`,slug,status:"published",data}));
-seed.content.factory = [{id:"factory-info",slug:"our-factory",status:"published",data:{title:"Factory documentation",gallery:[]}}];
+seed.content.products = catalog.map(({slug,hasConfigurationSheet,...data}) => ({slug,status:"published",data:{...data,product_category:data.category}}));
+seed.content.factory ??= [{id:"factory-info",slug:"our-factory",status:"published",data:{title:"Factory documentation",gallery:[]}}];
 writeFileSync("seed/seed.json", JSON.stringify(seed,null,2)+"\n");
-console.log("已同步种子文件：2 个新模型、4 个初始产品；保留原有文章及页面。");
+console.log(`已同步种子文件：${catalog.length} 个产品；保留原有文章、页面、菜单及工厂资料。`);

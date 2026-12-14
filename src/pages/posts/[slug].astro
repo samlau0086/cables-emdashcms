@@ -5,7 +5,9 @@ import {
 	decodeSlug,
 	getSiteSettings,
 } from "emdash";
-import { Image, PortableText, WidgetArea } from "emdash/ui";
+import { ArrowLeft } from "@lucide/astro";
+import { Image, PortableText } from "emdash/ui";
+import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../../utils/site-identity";
 
@@ -34,6 +36,11 @@ const seo = getSeoMeta(post, {
 // Taxonomy terms are already hydrated onto the entry by getEmDashEntry.
 const tags = post.data.terms?.tag ?? [];
 const categories = post.data.terms?.category ?? [];
+const publishedDate = post.data.publishedAt?.toLocaleDateString("en-US", {
+	year: "numeric",
+	month: "long",
+	day: "numeric",
+});
 ---
 
 <Base
@@ -44,53 +51,75 @@ const categories = post.data.terms?.category ?? [];
 	image={seo.ogImage}
 	content={{ collection: "posts", id: post.data.id, slug }}
 >
-	<article>
-		{
-			post.data.featured_image && (
-				<div {...post.edit.featured_image}>
-					<Image image={post.data.featured_image} />
+	<div class="post-page">
+		<div class="wrap">
+			<a class="post-back" href="/blog"><ArrowLeft size={17} /> Back to Blog</a>
+			<article class="post-article">
+				<header class="post-header">
+					{categories.length > 0 && (
+						<div class="post-categories">
+							{categories.map((category) => <a href={`/category/${category.slug}`}>{category.label}</a>)}
+						</div>
+					)}
+					<h1 {...post.edit.title}>{post.data.title}</h1>
+					{publishedDate && (
+						<time datetime={post.data.publishedAt!.toISOString()}>{publishedDate}</time>
+					)}
+				</header>
+
+				{post.data.featured_image && (
+					<figure class="post-featured" {...post.edit.featured_image}>
+						<Image image={post.data.featured_image} />
+					</figure>
+				)}
+
+				<div class="post-prose">
+					<PortableText value={post.data.content} />
 				</div>
-			)
-		}
 
-		<h1 {...post.edit.title}>{post.data.title}</h1>
+				{tags.length > 0 && (
+					<div class="post-tags" aria-label="Tags">
+						{tags.map((tag) => <a href={`/tag/${tag.slug}`}>#{tag.label}</a>)}
+					</div>
+				)}
+			</article>
 
-		{
-			post.data.publishedAt && (
-				<time datetime={post.data.publishedAt.toISOString()}>
-					{post.data.publishedAt.toLocaleDateString("en-US", {
-						year: "numeric",
-						month: "long",
-						day: "numeric",
-					})}
-				</time>
-			)
-		}
-
-		{
-			categories.length > 0 && (
-				<div>
-					{categories.map((c) => (
-						<a href={`/category/${c.slug}`}>{c.label}</a>
-					))}
+			<section class="post-comments" aria-label="Comments">
+				<div class="post-comments__heading">
+					<p class="eyebrow">Join the conversation</p>
+					<h2>Comments</h2>
 				</div>
-			)
-		}
-
-		<PortableText value={post.data.content} />
-
-		{
-			tags.length > 0 && (
-				<div>
-					{tags.map((t) => (
-						<a href={`/tag/${t.slug}`}>{t.label}</a>
-					))}
+				<div class="post-comments__layout">
+					<div class="post-comments__list">
+						<Comments collection="posts" contentId={post.data.id} threaded />
+					</div>
+					<div class="post-comments__form">
+						<CommentForm collection="posts" contentId={post.data.id} />
+					</div>
 				</div>
-			)
-		}
-	</article>
-
-	<aside>
-		<WidgetArea name="sidebar" />
-	</aside>
+			</section>
+		</div>
+	</div>
 </Base>
+
+<script>
+	document.addEventListener(
+		"submit",
+		(event) => {
+			const form = event.target;
+			if (
+				!(form instanceof HTMLFormElement) ||
+				!form.matches("[data-ec-comment-form]") ||
+				form.dataset.userName?.trim()
+			) {
+				return;
+			}
+
+			const fallbackName = form.dataset.userEmail?.trim().slice(0, 100) || "Site member";
+			form.dataset.userName = fallbackName;
+			const nameElement = form.querySelector(".ec-comment-user-name");
+			if (nameElement) nameElement.textContent = fallbackName;
+		},
+		true,
+	);
+</script>

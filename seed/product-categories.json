@@ -1,0 +1,7 @@
+[
+  { "id": "microphone", "title": "Microphone cables", "short": "XLR / Balanced" },
+  { "id": "signal", "title": "Audio & instrument cables", "short": "TRS / TS / RCA" },
+  { "id": "speaker", "title": "Speaker cables", "short": "Bulk / Terminated" },
+  { "id": "power", "title": "DC power cables", "short": "DC / Extension" },
+  { "id": "harness", "title": "Custom cable harnesses", "short": "Built to drawing" }
+]

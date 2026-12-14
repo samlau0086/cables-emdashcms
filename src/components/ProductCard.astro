@@ -12,3 +12,6 @@ const { product } = Astro.props;
   </a>
   <div class="product-info"><p class="eyebrow" {...product.edit?.label}>{product.label}</p><h3><a href={`/products/${product.slug}`} {...product.edit?.title}>{product.title}</a></h3><p {...product.edit?.summary}>{product.summary}</p></div>
 </article>
+<style>
+  .product-photo :global(img) { object-fit: contain; background: #fff; }
+</style>

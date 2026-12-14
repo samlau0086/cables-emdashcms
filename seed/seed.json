@@ -15,6 +15,7 @@
       "slug": "posts",
       "label": "Posts",
       "labelSingular": "Post",
+      "commentsEnabled": true,
       "urlPattern": "/posts/{slug}",
       "supports": [
         "drafts",
@@ -188,6 +189,20 @@
           "slug": "content",
           "label": "Additional product information",
           "type": "portableText"
+        },
+        {
+          "slug": "product_category",
+          "label": "产品类目",
+          "type": "select",
+          "validation": {
+            "options": [
+              "microphone",
+              "signal",
+              "speaker",
+              "power",
+              "harness"
+            ]
+          }
         }
       ]
     },
@@ -1113,6 +1128,11 @@
           "type": "text"
         },
         {
+          "slug": "company_mobile",
+          "label": "联系电话",
+          "type": "text"
+        },
+        {
           "slug": "company_whatsapp",
           "label": "https://wa.me/85293290532",
           "type": "text"
@@ -1500,6 +1520,11 @@
         },
         {
           "type": "custom",
+          "label": "Blog",
+          "url": "/blog"
+        },
+        {
+          "type": "custom",
           "label": "OEM / ODM",
           "url": "/customization"
         },
@@ -1628,191 +1653,256 @@
     ],
     "products": [
       {
-        "id": "product-1",
-        "slug": "microphone-cable",
+        "slug": "2-core-ofc-transparent-blue-speaker-cable",
         "status": "published",
         "data": {
-          "title": "Microphone cable",
-          "category": "microphone",
-          "label": "Microphone cables",
+          "title": "2-Core OFC Transparent Blue Speaker Cable",
+          "category": "speaker",
+          "label": "Speaker cables",
           "code": "01",
-          "summary": "Balanced XLR assemblies for microphones, stage boxes and studio connections.",
-          "image": "/media/xlr.jpg",
-          "alt": "Three-pin male and female XLR cable connectors",
+          "summary": "High-purity oxygen-free copper (OFC) 2-core speaker wire with a flexible transparent blue PVC jacket for clear, low-loss audio transmission. Ideal for home theaters, car audio, KTVs, and stage sound systems.",
+          "image": "/media/products/2-core-ofc-transparent-blue-speaker-cable/01.webp",
+          "alt": "2-Core OFC Transparent Blue Speaker Cable",
           "gallery": [
-            "/media/xlr.jpg",
-            "/media/xlr-detail.jpg"
+            "/media/products/2-core-ofc-transparent-blue-speaker-cable/01.webp",
+            "/media/products/2-core-ofc-transparent-blue-speaker-cable/02.webp",
+            "/media/products/2-core-ofc-transparent-blue-speaker-cable/03.webp",
+            "/media/products/2-core-ofc-transparent-blue-speaker-cable/04.webp",
+            "/media/products/2-core-ofc-transparent-blue-speaker-cable/05.webp"
           ],
-          "application": "Live sound / Recording / Installed audio",
-          "specifications": [
-            {
-              "name": "Connector configuration",
-              "value": "3-pin XLR male / female; custom termination available"
-            },
-            {
-              "name": "Conductor",
-              "value": "OFC; gauge selected to your specification"
-            },
-            {
-              "name": "Shielding",
-              "value": "Braided or spiral; coverage confirmed per order"
-            },
-            {
-              "name": "Jacket",
-              "value": "PVC or TPE; color and printing configurable"
-            },
-            {
-              "name": "Length",
-              "value": "Made to order"
-            },
-            {
-              "name": "Contact finish",
-              "value": "Gold-plated or nickel-plated options"
-            },
-            {
-              "name": "Custom assembly MOQ",
-              "value": "From 500 pcs; subject to configuration"
-            }
-          ]
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
         }
       },
       {
-        "id": "product-2",
-        "slug": "balanced-audio-cable",
+        "slug": "2x200-400-core-ofc-transparent-speaker-cable",
         "status": "published",
         "data": {
-          "title": "Balanced audio cable",
-          "category": "signal",
-          "label": "Audio signal cables",
+          "title": "2X200-400 Core OFC Transparent Speaker Cable",
+          "category": "speaker",
+          "label": "Speaker cables",
           "code": "02",
-          "summary": "TRS and XLR signal connections configured for studio racks and audio installations.",
-          "image": "/media/trs.jpg",
-          "alt": "Quarter-inch audio jack connectors",
+          "summary": "High-purity oxygen-free copper (2x200 / 400 strands) with a transparent gold/silver jacket for clear audio transmission. Ideal for home theaters, cinemas, KTVs, and engineering broadcasting systems.",
+          "image": "/media/products/2x200-400-core-ofc-transparent-speaker-cable/01.webp",
+          "alt": "2X200-400 Core OFC Transparent Speaker Cable",
           "gallery": [
-            "/media/trs.jpg",
-            "/media/xlr-detail.jpg"
+            "/media/products/2x200-400-core-ofc-transparent-speaker-cable/01.webp",
+            "/media/products/2x200-400-core-ofc-transparent-speaker-cable/02.webp",
+            "/media/products/2x200-400-core-ofc-transparent-speaker-cable/03.webp",
+            "/media/products/2x200-400-core-ofc-transparent-speaker-cable/04.webp",
+            "/media/products/2x200-400-core-ofc-transparent-speaker-cable/05.webp"
           ],
-          "application": "Studio patching / System integration / Rack wiring",
-          "specifications": [
-            {
-              "name": "Connector options",
-              "value": "6.35 mm TRS / XLR; specify both ends"
-            },
-            {
-              "name": "Conductor",
-              "value": "OFC; AWG selected for your application"
-            },
-            {
-              "name": "Shielding",
-              "value": "Braided or spiral options"
-            },
-            {
-              "name": "Jacket",
-              "value": "PVC, TPE or nylon-braided options"
-            },
-            {
-              "name": "Length",
-              "value": "Custom cut lengths; confirm tolerances with your drawing"
-            },
-            {
-              "name": "Branding",
-              "value": "Custom jacket printing and packaging"
-            }
-          ]
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
         }
       },
       {
-        "id": "product-3",
-        "slug": "speaker-cable",
+        "slug": "300-core-blue-edge-transparent-speaker-cable",
         "status": "published",
         "data": {
-          "title": "Speaker cable",
+          "title": "300 Core Blue-Edge Transparent Speaker Cable",
           "category": "speaker",
           "label": "Speaker cables",
           "code": "03",
-          "summary": "Bulk speaker wire and terminated assemblies for professional sound systems.",
-          "image": "/media/speaker.jpg",
-          "alt": "Close-up of copper strands in a speaker cable",
+          "summary": "300-core transparent speaker wire with a blue-edge polarity marker, delivering Hi-Fi lossless sound quality. Suitable for car audio, amplifiers, and professional speaker systems.",
+          "image": "/media/products/300-core-blue-edge-transparent-speaker-cable/01.webp",
+          "alt": "300 Core Blue-Edge Transparent Speaker Cable",
           "gallery": [
-            "/media/speaker.jpg",
-            "/media/trs.jpg"
+            "/media/products/300-core-blue-edge-transparent-speaker-cable/01.webp",
+            "/media/products/300-core-blue-edge-transparent-speaker-cable/02.webp",
+            "/media/products/300-core-blue-edge-transparent-speaker-cable/03.webp",
+            "/media/products/300-core-blue-edge-transparent-speaker-cable/04.webp",
+            "/media/products/300-core-blue-edge-transparent-speaker-cable/05.webp"
           ],
-          "application": "PA systems / Commercial audio / Fixed installations",
-          "specifications": [
-            {
-              "name": "Supply format",
-              "value": "Bulk wire or terminated assembly"
-            },
-            {
-              "name": "Termination",
-              "value": "Speakon-style or 6.35 mm TS options; confirm compatibility"
-            },
-            {
-              "name": "Conductor",
-              "value": "OFC; gauge and core configuration made to order"
-            },
-            {
-              "name": "Length",
-              "value": "Custom lengths; 100 m / 300 m spool options"
-            },
-            {
-              "name": "Jacket",
-              "value": "Material, color and printing specified per order"
-            },
-            {
-              "name": "Electrical rating",
-              "value": "Confirmed against the approved application specification"
-            }
-          ]
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
         }
       },
       {
-        "id": "product-4",
-        "slug": "custom-cable-harness",
+        "slug": "5-5x2-1mm-dc-power-extension-cable",
         "status": "published",
         "data": {
-          "title": "Custom cable harness",
-          "category": "harness",
-          "label": "Custom cable harnesses",
+          "title": "5.5x2.1mm DC Power Extension Cable",
+          "category": "power",
+          "label": "DC power cables",
           "code": "04",
-          "summary": "Cable assemblies built around your pinout, routing, identification and packaging.",
-          "image": "/media/harness.jpg",
-          "alt": "Neatly laced and routed wire harness",
+          "summary": "12V male-to-female DC power extension cord (5.5x2.1mm plug, 3m standard / customizable lengths). Reliable power solution for CCTV security cameras and audio devices.",
+          "image": "/media/products/5-5x2-1mm-dc-power-extension-cable/01.webp",
+          "alt": "5.5x2.1mm DC Power Extension Cable",
           "gallery": [
-            "/media/harness.jpg",
-            "/media/xlr-detail.jpg"
+            "/media/products/5-5x2-1mm-dc-power-extension-cable/01.webp",
+            "/media/products/5-5x2-1mm-dc-power-extension-cable/02.webp",
+            "/media/products/5-5x2-1mm-dc-power-extension-cable/03.webp",
+            "/media/products/5-5x2-1mm-dc-power-extension-cable/04.webp",
+            "/media/products/5-5x2-1mm-dc-power-extension-cable/05.webp"
           ],
-          "application": "OEM equipment / System integration / Brand programs",
-          "specifications": [
-            {
-              "name": "Design input",
-              "value": "Customer drawing, pinout or approved reference sample"
-            },
-            {
-              "name": "Cable construction",
-              "value": "Conductor, shielding and jacket to specification"
-            },
-            {
-              "name": "Connector options",
-              "value": "XLR, TRS / TS, RCA, Speakon-style or DMX"
-            },
-            {
-              "name": "Identification",
-              "value": "Color coding, jacket printing and custom logo"
-            },
-            {
-              "name": "Packaging",
-              "value": "Retail blister packs or bulk export cartons"
-            },
-            {
-              "name": "Custom assembly MOQ",
-              "value": "From 500 pcs; subject to configuration"
-            },
-            {
-              "name": "Sampling / bulk production",
-              "value": "3-7 / 15-20 days; final schedule confirmed with quotation"
-            }
-          ]
+          "application": "",
+          "specifications": [],
+          "product_category": "power"
+        }
+      },
+      {
+        "slug": "6-35mm-mono-guitar-instrument-cable",
+        "status": "published",
+        "data": {
+          "title": "6.35mm Mono Guitar Instrument Cable",
+          "category": "signal",
+          "label": "Audio & instrument cables",
+          "code": "05",
+          "summary": "6.35mm to 6.35mm mono audio cable built for stable, interference-free connection. Perfect for electric guitars, mixers, amplifiers, and audio recording.",
+          "image": "/media/products/6-35mm-mono-guitar-instrument-cable/01.webp",
+          "alt": "6.35mm Mono Guitar Instrument Cable",
+          "gallery": [
+            "/media/products/6-35mm-mono-guitar-instrument-cable/01.webp",
+            "/media/products/6-35mm-mono-guitar-instrument-cable/02.webp",
+            "/media/products/6-35mm-mono-guitar-instrument-cable/03.webp",
+            "/media/products/6-35mm-mono-guitar-instrument-cable/04.webp",
+            "/media/products/6-35mm-mono-guitar-instrument-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "signal"
+        }
+      },
+      {
+        "slug": "6-35mm-to-speakon-speaker-cable",
+        "status": "published",
+        "data": {
+          "title": "6.35mm to Speakon Speaker Cable",
+          "category": "speaker",
+          "label": "Speaker cables",
+          "code": "06",
+          "summary": "Heavy-duty 6.35mm mono plug to Speakon connector cable featuring dual noise reduction for clean, high-fidelity audio. Designed for stage speakers and engineering sound setups.",
+          "image": "/media/products/6-35mm-to-speakon-speaker-cable/01.webp",
+          "alt": "6.35mm to Speakon Speaker Cable",
+          "gallery": [
+            "/media/products/6-35mm-to-speakon-speaker-cable/01.webp",
+            "/media/products/6-35mm-to-speakon-speaker-cable/02.webp",
+            "/media/products/6-35mm-to-speakon-speaker-cable/03.webp",
+            "/media/products/6-35mm-to-speakon-speaker-cable/04.webp",
+            "/media/products/6-35mm-to-speakon-speaker-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
+        }
+      },
+      {
+        "slug": "96-braided-shielded-microphone-cable",
+        "status": "published",
+        "data": {
+          "title": "96-Braided Shielded Microphone Cable",
+          "category": "microphone",
+          "label": "Microphone cables",
+          "code": "07",
+          "summary": "Pure copper 2-core cable with 96-braided shielding for superior noise rejection and wear resistance. Ideal for connecting microphones to mixers, sound cards, and amplifiers.",
+          "image": "/media/products/96-braided-shielded-microphone-cable/01.webp",
+          "alt": "96-Braided Shielded Microphone Cable",
+          "gallery": [
+            "/media/products/96-braided-shielded-microphone-cable/01.webp",
+            "/media/products/96-braided-shielded-microphone-cable/02.webp",
+            "/media/products/96-braided-shielded-microphone-cable/03.webp",
+            "/media/products/96-braided-shielded-microphone-cable/04.webp",
+            "/media/products/96-braided-shielded-microphone-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "microphone"
+        }
+      },
+      {
+        "slug": "96p-purple-shielded-microphone-cable",
+        "status": "published",
+        "data": {
+          "title": "96P Purple Shielded Microphone Cable",
+          "category": "microphone",
+          "label": "Microphone cables",
+          "code": "08",
+          "summary": "2-core cable with 96P spiral shielding and a durable purple jacket for low-noise signal transmission. Great for microphones, mixers, guitars, and stage lighting signals.",
+          "image": "/media/products/96p-purple-shielded-microphone-cable/01.webp",
+          "alt": "96P Purple Shielded Microphone Cable",
+          "gallery": [
+            "/media/products/96p-purple-shielded-microphone-cable/01.webp",
+            "/media/products/96p-purple-shielded-microphone-cable/02.webp",
+            "/media/products/96p-purple-shielded-microphone-cable/03.webp",
+            "/media/products/96p-purple-shielded-microphone-cable/04.webp",
+            "/media/products/96p-purple-shielded-microphone-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "microphone"
+        }
+      },
+      {
+        "slug": "cold-resistant-pvc-audio-cable",
+        "status": "published",
+        "data": {
+          "title": "Cold-Resistant PVC Audio Cable",
+          "category": "speaker",
+          "label": "Speaker cables",
+          "code": "09",
+          "summary": "2-core 1.5mm² pure copper speaker cable with an ultra-soft, anti-freeze, wear-resistant purple PVC jacket. Built for professional stage, broadcasting, and engineering installations.",
+          "image": "/media/products/cold-resistant-pvc-audio-cable/01.webp",
+          "alt": "Cold-Resistant PVC Audio Cable",
+          "gallery": [
+            "/media/products/cold-resistant-pvc-audio-cable/01.webp",
+            "/media/products/cold-resistant-pvc-audio-cable/02.webp",
+            "/media/products/cold-resistant-pvc-audio-cable/03.webp",
+            "/media/products/cold-resistant-pvc-audio-cable/04.webp",
+            "/media/products/cold-resistant-pvc-audio-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
+        }
+      },
+      {
+        "slug": "speakon-to-speakon-4-pin-speaker-cable",
+        "status": "published",
+        "data": {
+          "title": "Speakon to Speakon 4-Pin Speaker Cable",
+          "category": "speaker",
+          "label": "Speaker cables",
+          "code": "10",
+          "summary": "7.5m (customizable) 4-pin Speakon-to-Speakon cable with high-purity copper conductors and dual noise reduction. Ensures stable transmission for professional stage and engineering audio.",
+          "image": "/media/products/speakon-to-speakon-4-pin-speaker-cable/01.webp",
+          "alt": "Speakon to Speakon 4-Pin Speaker Cable",
+          "gallery": [
+            "/media/products/speakon-to-speakon-4-pin-speaker-cable/01.webp",
+            "/media/products/speakon-to-speakon-4-pin-speaker-cable/02.webp",
+            "/media/products/speakon-to-speakon-4-pin-speaker-cable/03.webp",
+            "/media/products/speakon-to-speakon-4-pin-speaker-cable/04.webp",
+            "/media/products/speakon-to-speakon-4-pin-speaker-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "speaker"
+        }
+      },
+      {
+        "slug": "xlr-male-to-female-microphone-cable",
+        "status": "published",
+        "data": {
+          "title": "XLR Male to Female Microphone Cable",
+          "category": "microphone",
+          "label": "Microphone cables",
+          "code": "11",
+          "summary": "Balanced XLR male-to-female audio cable engineered for clear, noise-free signal delivery. Compatible with professional microphones, mixers, and guitars.",
+          "image": "/media/products/xlr-male-to-female-microphone-cable/01.webp",
+          "alt": "XLR Male to Female Microphone Cable",
+          "gallery": [
+            "/media/products/xlr-male-to-female-microphone-cable/01.webp",
+            "/media/products/xlr-male-to-female-microphone-cable/02.webp",
+            "/media/products/xlr-male-to-female-microphone-cable/03.webp",
+            "/media/products/xlr-male-to-female-microphone-cable/04.webp",
+            "/media/products/xlr-male-to-female-microphone-cable/05.webp"
+          ],
+          "application": "",
+          "specifications": [],
+          "product_category": "microphone"
         }
       }
     ],
@@ -2046,6 +2136,7 @@
           "company_brand": "ZHICHENGXIN",
           "company_email": "hanhuiwang0@gmail.com",
           "company_phone": "+852 9329 0532",
+          "company_mobile": "+86 13543625583",
           "company_whatsapp": "https://wa.me/85293290532",
           "company_address": "No. F150, 1st Floor, Block F, Xinggang International Plaza, Jianshe Avenue, Huangqi, Dali Town, Nanhai District, Foshan City, Guangdong Province, China",
           "company_about": "Foshan Zhichengxin Wire & Cable Co., Ltd. is a professional manufacturer and wholesale supplier specializing in high-performance audio cables, signal wires, and customized cable assemblies. Located in Foshan, Guangdong, China, we integrate R&D, manufacturing, and strict quality control to serve global audio brands, system integrators, and wholesale distributors. With advanced extrusion and braiding equipment, we provide reliable, noise-free connectivity solutions tailored to professional stage, studio, and commercial audio applications."

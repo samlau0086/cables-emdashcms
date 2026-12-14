@@ -1,0 +1,103 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@lucide/astro";
+import { getEmDashCollection, getTermsForEntries } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const { entries: posts, cacheHint, nextCursor } = await getEmDashCollection("posts", {
+  orderBy: { published_at: "desc" },
+  limit: 9,
+  cursor,
+});
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const [tagsByEntry, categoriesByEntry] = await Promise.all([
+  getTermsForEntries("posts", posts.map((post) => post.data.id), "tag"),
+  getTermsForEntries("posts", posts.map((post) => post.data.id), "category"),
+]);
+
+const postsWithTerms = posts.map((post) => ({
+  post,
+  tags: tagsByEntry.get(post.data.id) ?? [],
+  categories: categoriesByEntry.get(post.data.id) ?? [],
+}));
+---
+
+<Base
+  title="Blog"
+  description="Practical notes on professional audio cables, custom cable assemblies and manufacturing."
+>
+  <section class="page-hero blog-hero">
+    <div class="wrap">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Blog</span></div>
+      <p class="eyebrow">Insights &amp; updates</p>
+      <div class="page-title-row">
+        <div>
+          <h1>Audio cable insights</h1>
+          <p class="lead">Guidance for choosing, specifying and sourcing reliable audio cables for stage, studio and commercial systems.</p>
+        </div>
+        <a class="text-link" href="/contact">Talk to our team <ArrowUpRight size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blog-listing">
+    <div class="wrap">
+      {
+        postsWithTerms.length === 0 ? (
+          <div class="empty-state">
+            <h2>No posts yet</h2>
+            <p>New articles will appear here as soon as they are published.</p>
+          </div>
+        ) : (
+          <div class="blog-grid">
+            {postsWithTerms.map(({ post, tags, categories }) => (
+              <article class="blog-card">
+                <a class="blog-card__media" href={`/posts/${post.id}`} aria-label={`Read ${post.data.title}`}>
+                  {post.data.featured_image ? (
+                    <div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
+                  ) : (
+                    <div class="blog-card__placeholder" aria-hidden="true">ZCX</div>
+                  )}
+                </a>
+                <div class="blog-card__body">
+                  <div class="blog-card__meta">
+                    {post.data.publishedAt && (
+                      <time datetime={post.data.publishedAt.toISOString()}>
+                        {post.data.publishedAt.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+                      </time>
+                    )}
+                    {categories[0] && <a href={`/category/${categories[0].slug}`}>{categories[0].label}</a>}
+                  </div>
+                  <h2><a href={`/posts/${post.id}`} {...post.edit.title}>{post.data.title}</a></h2>
+                  {post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
+                  <div class="blog-card__footer">
+                    <a class="text-link" href={`/posts/${post.id}`}>Read article <ArrowRight size={17} /></a>
+                    {tags.length > 0 && (
+                      <div class="blog-card__tags" aria-label="Tags">
+                        {tags.slice(0, 2).map((tag) => <a href={`/tag/${tag.slug}`}>#{tag.label}</a>)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      }
+
+      <nav class="blog-pagination" aria-label="Blog pagination">
+        {cursor && (
+          <a class="btn btn--secondary" href="/blog"><ArrowLeft size={17} /> First page</a>
+        )}
+        {nextCursor && (
+          <a class="btn btn--primary" href={`/blog?cursor=${encodeURIComponent(nextCursor)}`}>
+            Next page <ArrowRight size={17} />
+          </a>
+        )}
+      </nav>
+    </div>
+  </section>
+</Base>

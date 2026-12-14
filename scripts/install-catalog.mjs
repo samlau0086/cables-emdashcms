@@ -14,11 +14,18 @@ const api = async (path, method = "GET", body) => {
   return result.data ?? result;
 };
 const existing = await api("/schema/collections");
-for (const model of seed.collections.filter((m) => ["products","factory","rfqs"].includes(m.slug) || m.slug.startsWith("site_"))) {
+for (const model of seed.collections.filter((m) => ["posts","products","factory","rfqs"].includes(m.slug) || m.slug.startsWith("site_"))) {
   if (!existing.items.some((c) => c.slug === model.slug)) {
     const {fields,...definition} = model;
     await api("/schema/collections","POST",definition);
     console.log(`新增模型 ${model.slug}`);
+  }
+  if (model.slug === "posts") {
+    const currentCollection = existing.items.find((collection) => collection.slug === "posts");
+    if (!currentCollection?.commentsEnabled) {
+      await api("/schema/collections/posts","PUT",{commentsEnabled:true});
+      console.log("已为 posts 集合启用评论");
+    }
   }
   const fields = await api(`/schema/collections/${model.slug}/fields`);
   for (const field of model.fields) {
