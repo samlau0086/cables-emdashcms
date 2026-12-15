@@ -3,11 +3,19 @@
 	"name": "my-emdash-site",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "my-emdash-site",
+		},
+		{
+			"binding": "zhichengxin_db",
+			"database_name": "zhichengxin-db",
+			"database_id": "673f6e52-b593-4a57-be99-68d16edd895b",
+			"remote": true
 		},
 	],
 	"r2_buckets": [
@@ -18,15 +26,25 @@
 	],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
-		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+		"bindings": [
+			{
+				"name": "EMDASH_ROOMS",
+				"class_name": "EmDashRoom"
+			}
+		],
 	},
 	"exports": {
-		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+		"EmDashRoom": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		},
 	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
 	"triggers": {
-		"crons": ["* * * * *"],
+		"crons": [
+			"* * * * *"
+		],
 	},
 }
