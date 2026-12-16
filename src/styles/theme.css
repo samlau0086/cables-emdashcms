@@ -62,3 +62,17 @@
 .post-comments .ec-comment-form-status{font-size:14px;line-height:1.5}
 @media(max-width:960px){.post-comments__form{border-left:0;border-top:1px solid var(--line);padding:32px 0 0}}
 @media(max-width:639px){.post-comments__layout{gap:32px}.post-comments__form{padding-top:28px}.post-comments .ec-comment{padding-left:14px}.post-comments .ec-comment-header{align-items:flex-start;flex-direction:column;gap:4px}.post-comments .ec-comment-date{font-size:13px}.post-comments .ec-comment-form-field textarea{min-height:136px}}
+/* 仅在曾登录后台的浏览器中显示动态预览入口。 */
+.site-preview-link {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  box-shadow: 0 2px 8px #0002;
+}

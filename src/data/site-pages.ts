@@ -5,6 +5,7 @@ import type { ImageValue } from "emdash";
 export async function getSitePage(name: keyof typeof initialPages) {
   const initial = initialPages[name];
   const result = await getEmDashEntry(initial.collection, "content");
+  if (result.error) throw result.error;
   const data = { ...initial.data, ...result.entry?.data } as Record<string, unknown>;
   return {
     text: (field: string) => typeof data[field] === "string" ? data[field] as string : "",

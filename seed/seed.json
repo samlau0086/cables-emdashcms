@@ -1653,6 +1653,7 @@
     ],
     "products": [
       {
+        "id": "2-core-ofc-transparent-blue-speaker-cable",
         "slug": "2-core-ofc-transparent-blue-speaker-cable",
         "status": "published",
         "data": {
@@ -1676,6 +1677,7 @@
         }
       },
       {
+        "id": "2x200-400-core-ofc-transparent-speaker-cable",
         "slug": "2x200-400-core-ofc-transparent-speaker-cable",
         "status": "published",
         "data": {
@@ -1699,6 +1701,7 @@
         }
       },
       {
+        "id": "300-core-blue-edge-transparent-speaker-cable",
         "slug": "300-core-blue-edge-transparent-speaker-cable",
         "status": "published",
         "data": {
@@ -1722,6 +1725,7 @@
         }
       },
       {
+        "id": "5-5x2-1mm-dc-power-extension-cable",
         "slug": "5-5x2-1mm-dc-power-extension-cable",
         "status": "published",
         "data": {
@@ -1745,6 +1749,7 @@
         }
       },
       {
+        "id": "6-35mm-mono-guitar-instrument-cable",
         "slug": "6-35mm-mono-guitar-instrument-cable",
         "status": "published",
         "data": {
@@ -1768,6 +1773,7 @@
         }
       },
       {
+        "id": "6-35mm-to-speakon-speaker-cable",
         "slug": "6-35mm-to-speakon-speaker-cable",
         "status": "published",
         "data": {
@@ -1791,6 +1797,7 @@
         }
       },
       {
+        "id": "96-braided-shielded-microphone-cable",
         "slug": "96-braided-shielded-microphone-cable",
         "status": "published",
         "data": {
@@ -1814,6 +1821,7 @@
         }
       },
       {
+        "id": "96p-purple-shielded-microphone-cable",
         "slug": "96p-purple-shielded-microphone-cable",
         "status": "published",
         "data": {
@@ -1837,6 +1845,7 @@
         }
       },
       {
+        "id": "cold-resistant-pvc-audio-cable",
         "slug": "cold-resistant-pvc-audio-cable",
         "status": "published",
         "data": {
@@ -1860,6 +1869,7 @@
         }
       },
       {
+        "id": "speakon-to-speakon-4-pin-speaker-cable",
         "slug": "speakon-to-speakon-4-pin-speaker-cable",
         "status": "published",
         "data": {
@@ -1883,6 +1893,7 @@
         }
       },
       {
+        "id": "xlr-male-to-female-microphone-cable",
         "slug": "xlr-male-to-female-microphone-cable",
         "status": "published",
         "data": {
@@ -1919,6 +1930,7 @@
     ],
     "site_home": [
       {
+        "id": "site-home",
         "slug": "content",
         "status": "published",
         "data": {
@@ -1987,6 +1999,7 @@
     ],
     "site_about": [
       {
+        "id": "site-about",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2027,6 +2040,7 @@
     ],
     "site_customization": [
       {
+        "id": "site-customization",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2067,6 +2081,7 @@
     ],
     "site_contact": [
       {
+        "id": "site-contact",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2086,6 +2101,7 @@
     ],
     "site_products": [
       {
+        "id": "site-products",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2105,6 +2121,7 @@
     ],
     "site_shared": [
       {
+        "id": "site-shared",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2145,6 +2162,7 @@
     ],
     "site_process": [
       {
+        "id": "site-process",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2180,6 +2198,7 @@
     ],
     "site_privacy": [
       {
+        "id": "site-privacy",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2201,6 +2220,7 @@
     ],
     "site_credits": [
       {
+        "id": "site-credits",
         "slug": "content",
         "status": "published",
         "data": {
@@ -2224,6 +2244,7 @@
     ],
     "site_product_detail": [
       {
+        "id": "site-product-detail",
         "slug": "content",
         "status": "published",
         "data": {

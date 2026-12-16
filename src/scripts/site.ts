@@ -1,3 +1,34 @@
+const previewPrefix = "/_preview";
+const inPreview = location.pathname === previewPrefix || location.pathname.startsWith(`${previewPrefix}/`);
+const pageQuery = new URL(location.href).searchParams;
+if (!inPreview && document.documentElement.hasAttribute("data-site-static") &&
+  (pageQuery.has("_preview") || pageQuery.has("_edit"))) {
+  location.replace(`${previewPrefix}${location.pathname}${location.search}${location.hash}`);
+}
+// 兼容旧产品类目链接；新导航和构建产物使用独立静态路径。
+const category = new URL(location.href).searchParams.get("category");
+if (location.pathname.replace(/\/$/, "") === "/products" && category) {
+  location.replace(`/products/category/${encodeURIComponent(category)}`);
+}
+if (inPreview) {
+  document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname.startsWith("/_") ||
+      url.pathname.startsWith("/.") || /\.[a-z0-9]+$/i.test(url.pathname) || link.hasAttribute("download")) return;
+    link.href = `${previewPrefix}${url.pathname}${url.search}${url.hash}`;
+  });
+} else if (document.documentElement.hasAttribute("data-site-static")) {
+  try {
+    if (localStorage.getItem("emdash-editor")) {
+      const link = document.createElement("a");
+      link.className = "site-preview-link";
+      link.textContent = "Preview & edit";
+      link.href = `${previewPrefix}${location.pathname}${location.search}`;
+      document.body.appendChild(link);
+    }
+  } catch { /* 浏览器禁用本地存储时仍可直接打开预览地址。 */ }
+}
+
 const dialog = document.querySelector<HTMLDialogElement>("#quote-dialog");
 document.querySelectorAll<HTMLButtonElement>("[data-quote]").forEach((button) => {
   button.addEventListener("click", () => {

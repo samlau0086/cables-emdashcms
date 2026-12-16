@@ -7,7 +7,8 @@ import {
 } from "emdash";
 import { ArrowLeft } from "@lucide/astro";
 import { Image, PortableText } from "emdash/ui";
-import { Comments, CommentForm } from "emdash/ui/comments";
+import { CommentForm } from "emdash/ui/comments";
+import LiveComments from "../../components/LiveComments.astro";
 import Base from "../../layouts/Base.astro";
 import { resolveStarterSiteIdentity } from "../../utils/site-identity";
 
@@ -91,7 +92,7 @@ const publishedDate = post.data.publishedAt?.toLocaleDateString("en-US", {
 				</div>
 				<div class="post-comments__layout">
 					<div class="post-comments__list">
-						<Comments collection="posts" contentId={post.data.id} threaded />
+						<LiveComments collection="posts" contentId={post.data.id} />
 					</div>
 					<div class="post-comments__form">
 						<CommentForm collection="posts" contentId={post.data.id} />

@@ -6,22 +6,34 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": "./dist/client",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+		"run_worker_first": [
+			"/_emdash",
+			"/_emdash/*",
+			"/_preview",
+			"/_preview/*",
+			"/__build/*",
+			"/_image",
+			"/.well-known/*"
+		]
+	},
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "my-emdash-site",
-		},
-		{
-			"binding": "zhichengxin_db",
 			"database_name": "zhichengxin-db",
-			"database_id": "673f6e52-b593-4a57-be99-68d16edd895b",
+			"database_id": "02b6261b-922a-47f0-8769-df5e037489ec",
 			"remote": true
 		},
 	],
 	"r2_buckets": [
 		{
+			"bucket_name": "zhichengxin-media",
 			"binding": "MEDIA",
-			"bucket_name": "my-emdash-media",
+			"remote": true
 		},
 	],
 	// Co-editing rooms, one Durable Object per entry being edited
@@ -47,4 +59,11 @@
 			"* * * * *"
 		],
 	},
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "d0f55ebd8b45452993a0cba0dd2c3cca",
+			"remote": true
+		}
+	],
 }

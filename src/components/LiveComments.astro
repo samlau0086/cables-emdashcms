@@ -1,0 +1,79 @@
+---
+interface Props { collection: string; contentId: string }
+import { getCollectionInfo } from "emdash";
+const { collection, contentId } = Astro.props;
+const enabled = (await getCollectionInfo(collection))?.commentsEnabled ?? false;
+const endpoint = `/_emdash/api/comments/${encodeURIComponent(collection)}/${encodeURIComponent(contentId)}`;
+---
+{enabled && <section data-live-comments data-endpoint={endpoint}>
+  <button type="button" class="btn btn--secondary" data-load-comments>Load comments</button>
+  <p role="status" aria-live="polite" data-comments-status></p>
+  <ol class="live-comments-list" data-comments-list></ol>
+</section>}
+<script>
+  interface PublicComment {
+    id: string; authorName: string; body: string; createdAt: string;
+    isRegisteredUser?: boolean; replies?: PublicComment[];
+  }
+  document.querySelectorAll<HTMLElement>("[data-live-comments]").forEach((section) => {
+    const button = section.querySelector<HTMLButtonElement>("[data-load-comments]")!;
+    const status = section.querySelector<HTMLElement>("[data-comments-status]")!;
+    const list = section.querySelector<HTMLOListElement>("[data-comments-list]")!;
+    let cursor: string | undefined;
+    const render = (comment: PublicComment): HTMLLIElement => {
+      const item = document.createElement("li");
+      const article = document.createElement("article");
+      article.id = `comment-${comment.id}`;
+      const header = document.createElement("header");
+      const author = document.createElement("strong");
+      author.textContent = comment.authorName;
+      const date = document.createElement("time");
+      date.dateTime = comment.createdAt;
+      date.textContent = new Date(comment.createdAt).toLocaleDateString("en-US", {
+        year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
+      });
+      const body = document.createElement("p");
+      body.textContent = comment.body;
+      header.appendChild(author);
+      header.appendChild(date);
+      article.appendChild(header);
+      article.appendChild(body);
+      if (comment.replies?.length) {
+        const replies = document.createElement("ol");
+        comment.replies.forEach((reply) => replies.appendChild(render(reply)));
+        article.appendChild(replies);
+      }
+      item.appendChild(article);
+      return item;
+    };
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      status.textContent = "Loading comments...";
+      try {
+        const url = new URL(section.dataset.endpoint!, location.origin);
+        url.searchParams.set("limit", "50");
+        url.searchParams.set("threaded", "true");
+        if (cursor) url.searchParams.set("cursor", cursor);
+        const response = await fetch(url, { headers: { "X-EmDash-Request": "1" }, cache: "no-store" });
+        const result = await response.json() as {
+          success?: boolean; data?: { items: PublicComment[]; total: number; nextCursor?: string };
+        };
+        if (!response.ok || !result.success || !result.data) throw new Error("Comment load failed");
+        result.data.items.forEach((comment) => list.appendChild(render(comment)));
+        cursor = result.data.nextCursor;
+        status.textContent = result.data.total ? `${result.data.total} comments` : "No comments yet.";
+        button.hidden = !cursor;
+        button.textContent = "Load more comments";
+      } catch {
+        status.textContent = "Comments could not be loaded. Please try again.";
+      } finally { button.disabled = false; }
+    });
+  });
+</script>
+<style>
+  .live-comments-list { padding: 0; list-style: none; }
+  .live-comments-list :global(li) { padding: 20px 0; border-bottom: 1px solid var(--color-border, #ddd); }
+  .live-comments-list :global(header) { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+  .live-comments-list :global(time) { font-size: 14px; color: #666; }
+  .live-comments-list :global(p) { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

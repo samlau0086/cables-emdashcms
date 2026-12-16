@@ -9,9 +9,13 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/export-static.mjs",
+    "build:server": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "preview:local": "node scripts/preview-local.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "test:static": "node --test scripts/static-site.test.mjs",
+    "verify:static": "node scripts/verify-static.mjs",
     "typecheck": "astro check"
   },
   "dependencies": {
@@ -27,6 +31,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260820.1",
+    "parse-srcset": "^1.0.2",
+    "parse5": "^7.3.0",
     "wrangler": "^4.125.0"
   }
 }

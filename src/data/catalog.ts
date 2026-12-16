@@ -29,15 +29,28 @@ function normalize(slug: string, data: Record<string, unknown>): CatalogProduct 
   if (!product.gallery.length) product.gallery = [product.image];
   return product;
 }
-const initialProducts: CatalogProduct[] = defaults.map((p) => normalize(p.slug, p));
 export async function getCatalog() {
-  const result = await getEmDashCollection("products", { status: "published", limit: 100, orderBy: { title: "asc" } });
-  // 旧数据库尚未安装模型时使用初始目录，已安装但清空的目录尊重编辑结果。
-  return { products: result.error ? initialProducts : result.entries.map((entry) => ({
-    ...normalize(entry.id, entry.data as unknown as Record<string, unknown>), edit: entry.edit,
-  })), cacheHint: result.cacheHint };
+  const products: CatalogProduct[] = [];
+  const tags = new Set<string>();
+  const cursors = new Set<string>();
+  let cursor: string | undefined;
+  do {
+    const result = await getEmDashCollection("products", {
+      status: "published", limit: 100, orderBy: { title: "asc" }, cursor,
+    });
+    if (result.error) throw result.error;
+    result.cacheHint?.tags?.forEach((tag) => tags.add(tag));
+    products.push(...result.entries.map((entry) => ({
+      ...normalize(entry.id, entry.data as unknown as Record<string, unknown>), edit: entry.edit,
+    })));
+    cursor = result.nextCursor;
+    if (cursor && cursors.has(cursor)) throw new Error("产品目录分页游标重复。");
+    if (cursor) cursors.add(cursor);
+  } while (cursor);
+  return { products, cacheHint: { tags: [...tags] } };
 }
 export async function getProduct(slug: string) {
   const result = await getEmDashEntry("products", slug);
-  return { product: result.entry ? normalize(result.entry.id, result.entry.data as unknown as Record<string, unknown>) : result.error ? initialProducts.find((p) => p.slug === slug) : undefined, entry: result.entry, cacheHint: result.cacheHint };
+  if (result.error) throw result.error;
+  return { product: result.entry ? normalize(result.entry.id, result.entry.data as unknown as Record<string, unknown>) : undefined, entry: result.entry, cacheHint: result.cacheHint };
 }
