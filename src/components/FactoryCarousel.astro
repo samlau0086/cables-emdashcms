@@ -1,0 +1,47 @@
+---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+const photos = Array.from({ length: 10 }, (_, index) =>
+  `/media/factory/factory_photo_${String(index + 1).padStart(2, "0")}.webp`
+);
+---
+
+<div class="manufacturing-photo factory-carousel" role="region" aria-roledescription="carousel" aria-label="Factory photos">
+  <div class="factory-carousel__track" data-factory-track tabindex="0" aria-label="Factory photo gallery">
+    {photos.map((photo, index) => (
+      <div class="factory-carousel__slide" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${photos.length}`}>
+        <img src={photo} alt={`Factory photo ${index + 1}`} loading="lazy" />
+      </div>
+    ))}
+  </div>
+  <div class="factory-carousel__controls">
+    <button type="button" data-factory-prev aria-label="Previous factory photo" title="Previous photo"><ArrowLeft size={20} /></button>
+    <button type="button" data-factory-next aria-label="Next factory photo" title="Next photo"><ArrowRight size={20} /></button>
+  </div>
+</div>
+
+<style>
+  .factory-carousel { position: relative; }
+  .factory-carousel__track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .factory-carousel__track::-webkit-scrollbar { display: none; }
+  .factory-carousel__slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
+  .factory-carousel__slide img { display: block; }
+  .factory-carousel__controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  .factory-carousel__controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: #fff; color: #191919; cursor: pointer; }
+  .factory-carousel__controls button:hover { background: #e4e4e4; }
+  .factory-carousel__controls button:focus-visible { outline: 3px solid #f36a60; outline-offset: 2px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".factory-carousel").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-factory-track]");
+    if (!track) return;
+    const count = track.children.length;
+    const move = (direction: number) => {
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      const next = (current + direction + count) % count;
+      track.scrollTo({ left: next * track.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    carousel.querySelector("[data-factory-prev]")?.addEventListener("click", () => move(-1));
+    carousel.querySelector("[data-factory-next]")?.addEventListener("click", () => move(1));
+  });
+</script>

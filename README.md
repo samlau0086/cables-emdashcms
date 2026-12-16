@@ -119,4 +119,4 @@ npm run deploy
 
 ## 内容与素材说明
 
-产品目录、公司资料和英文页面内容位于 `seed/`、`src/data/` 与 `src/pages/`。媒体素材的来源与限制见[设计与素材说明](docs/设计与素材说明.md)。产品目录图片来自用户提供的 `产品图/`，首页及工厂页面仍包含第三方参考图片，不代表员工或厂房实拍；网站不展示未经核实的证书或测试结果。
+产品目录、公司资料和英文页面内容位于 `seed/`、`src/data/` 与 `src/pages/`。媒体素材的来源与限制见[设计与素材说明](docs/设计与素材说明.md)。产品目录图片来自用户提供的 `产品图/`。首页“Behind every connection”区域使用 `zcx_factory_photos/` 提供的 10 张照片，发布副本位于 `public/media/factory/`，可通过左右箭头或触屏滑动查看；轮播图片由代码维护。关于页面的 “Factory tour” 展示 `zcx_4_factory_workshop_photos_hd/` 提供的 4 张工厂及车间照片，发布副本位于 `public/media/factory-tour/`。首页其他位置及工厂页面仍包含第三方参考图片，不代表员工或厂房实拍；网站不展示未经核实的证书或测试结果。

@@ -1,0 +1,85 @@
+---
+const stops = [
+  {
+    src: "/media/factory-tour/01_factory_exterior_hd.webp",
+    alt: "Exterior of the cable manufacturing facility",
+    title: "A look around the facility",
+  },
+  {
+    src: "/media/factory-tour/02_workshop_extrusion_hd.webp",
+    alt: "Cable insulation extrusion equipment on the workshop floor",
+    title: "Cable extrusion",
+  },
+  {
+    src: "/media/factory-tour/03_workshop_stranding_hd.webp",
+    alt: "Wire stranding machinery inside the workshop",
+    title: "Wire stranding",
+  },
+  {
+    src: "/media/factory-tour/04_workshop_braiding_hd.webp",
+    alt: "Cable braiding equipment in the workshop",
+    title: "Cable braiding",
+  },
+];
+---
+
+<section class="section factory-tour" aria-labelledby="factory-tour-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Inside our facility</p>
+        <h2 id="factory-tour-title">Factory tour</h2>
+      </div>
+      <p>A closer look at the facility and processes behind our cable production.</p>
+    </div>
+    <div class="factory-tour__grid">
+      {stops.map((stop, index) => (
+        <figure class="factory-tour__stop">
+          <img src={stop.src} alt={stop.alt} loading={index === 0 ? "eager" : "lazy"} />
+          <figcaption><span>0{index + 1}</span>{stop.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .factory-tour__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .factory-tour__stop {
+    min-width: 0;
+  }
+
+  .factory-tour__stop img {
+    width: 100%;
+    aspect-ratio: 1.65;
+    object-fit: cover;
+    background: #eee;
+  }
+
+  .factory-tour__stop figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-top: 16px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .factory-tour__stop figcaption span {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 639px) {
+    .factory-tour__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>
