@@ -5,6 +5,7 @@ import { access, mkdir, mkdtemp, readFile, readdir, rename, writeFile } from "no
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSitemap, mediaFilename, normalizeRoute, outputPath, transformHtml } from "./lib/static-site.mjs";
+import { createStaticSnapshot } from "./lib/static-snapshot.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const localVerification = process.argv.includes("--local");
@@ -16,17 +17,20 @@ const originalConfig = await readFile(configPath, "utf8");
 const config = JSON.parse(originalConfig);
 const staging = await mkdtemp(path.join(root, "dist/.static-export-"));
 let server;
+let snapshot;
 let complete = false;
 try {
+	if (!localVerification) snapshot = await createStaticSnapshot(root, config);
 	// 构建只检查迁移状态，不在生产 D1 上自动执行数据库迁移。
 	config.vars = { ...config.vars, EMDASH_MIGRATIONS_MODE: "check" };
 	await writeFile(configPath, JSON.stringify(config));
 	server = await preview({
 		root, server: { host: "127.0.0.1", port: 0, open: false },
-		...(localVerification ? { adapter: cloudflare({
+		adapter: cloudflare({
 			remoteBindings: false,
-			...(process.env.STATIC_LOCAL_STATE ? { persistState: { path: process.env.STATIC_LOCAL_STATE } } : {}),
-		}) } : {}),
+			...(snapshot?.state || process.env.STATIC_LOCAL_STATE ?
+				{ persistState: { path: snapshot?.state || process.env.STATIC_LOCAL_STATE } } : {}),
+		}),
 	});
 	const address = server.server.address();
 	if (!address || typeof address === "string") throw new Error("无法取得静态导出服务器地址。");
@@ -119,12 +123,15 @@ try {
 	await install(staging, client);
 	await writeFile(path.join(root, "dist/static-site.json"), JSON.stringify({
 		generatedAt: new Date().toISOString(), siteUrl: siteOrigin,
-		routes: [...exported], mediaCount: media.size, source: localVerification ? "local-verification" : "configured-cms",
+		routes: [...exported], mediaCount: media.size, source: localVerification ? "local-verification" : "production-snapshot",
 	}, null, 2));
 	console.log(`[static] 已生成 ${exported.size} 个页面、${media.size} 个媒体文件。`);
 	complete = true;
 } finally {
 	try { if (server) await server.stop(); }
-	finally { await writeFile(configPath, originalConfig); }
+	finally {
+		try { await writeFile(configPath, originalConfig); }
+		finally { if (snapshot) await snapshot.dispose(); }
+	}
 	if (!complete) console.error("[static] 静态导出失败，已阻止后续部署。");
 }

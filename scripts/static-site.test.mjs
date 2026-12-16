@@ -3,6 +3,18 @@ import path from "node:path";
 import test from "node:test";
 import { classifyRequest } from "../src/utils/static-routing.mjs";
 import { createSitemap, mediaFilename, normalizeRoute, outputPath, transformHtml } from "./lib/static-site.mjs";
+import { snapshotTables } from "./lib/static-snapshot.mjs";
+
+test("生产快照排除虚拟表、全文索引和平台内部表，保留内容和迁移表", () => {
+	assert.deepEqual(snapshotTables([
+		{ name: "media", sql: "CREATE TABLE media(id TEXT)" },
+		{ name: "_emdash_collections", sql: "CREATE TABLE x(id TEXT)" },
+		{ name: "_emdash_migrations", sql: "CREATE TABLE x(id TEXT)" },
+		{ name: "_emdash_fts_posts_data", sql: "CREATE TABLE x(id TEXT)" },
+		{ name: "search", sql: "CREATE VIRTUAL TABLE search USING fts5(content)" },
+		{ name: "sqlite_sequence", sql: "" }, { name: "_cf_KV", sql: "" },
+	]), ["media", "_emdash_collections", "_emdash_migrations"]);
+});
 
 test("公开页面包含登录 Cookie 时仍选择静态资源", () => {
 	for (const route of ["/", "/products", "/blog/page/2", "/missing", "/?utm_source=test", "/?_edit=1"]) {
